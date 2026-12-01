@@ -11,7 +11,7 @@ import {
   readingTimeOf,
   resolveImage,
 } from "../content"
-import { TopicValidationError, validateTopic } from "../validate"
+import { SEO_TITLE_MAX, TopicValidationError, validateTopic } from "../validate"
 
 const ctx = {
   categoryIds: new Set(categories.map((c) => c.id)),
@@ -69,6 +69,26 @@ describe("validateTopic", () => {
     )
     expect(t.participants[0].name).toBe("進行役")
     expect(t.participants[0].icon).toBe("compass")
+  })
+
+  it("seoTitle を読み込み、長すぎるものや title と同じものは弾く", () => {
+    const ok = validateTopic(
+      { ...base, seoTitle: "サンプルとは？わかりやすく解説" },
+      "sample.json",
+      ctx
+    )
+    expect(ok.seoTitle).toBe("サンプルとは？わかりやすく解説")
+    expect(validateTopic(base, "sample.json", ctx).seoTitle).toBeUndefined()
+    expect(() =>
+      validateTopic(
+        { ...base, seoTitle: "あ".repeat(SEO_TITLE_MAX + 1) },
+        "sample.json",
+        ctx
+      )
+    ).toThrow(TopicValidationError)
+    expect(() =>
+      validateTopic({ ...base, seoTitle: base.title }, "sample.json", ctx)
+    ).toThrow(TopicValidationError)
   })
 
   it("中身のない記事は公開できない", () => {

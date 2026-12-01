@@ -34,6 +34,8 @@ export class TopicValidationError extends Error {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+/** seoTitle の上限文字数。「 | RonTo」を含めて検索結果に収まりやすい長さ */
+export const SEO_TITLE_MAX = 40
 
 const isObj = (v: unknown): v is Raw =>
   typeof v === "object" && v !== null && !Array.isArray(v)
@@ -116,6 +118,14 @@ export const validateTopic = (
   if (id && id !== expectedId) p.push(`id (${id}) とファイル名を一致させる`)
 
   const title = str("title") ?? ""
+  const seoTitle = str("seoTitle", false)
+  if (seoTitle !== undefined) {
+    if (seoTitle.length > SEO_TITLE_MAX)
+      p.push(
+        `seoTitle は ${SEO_TITLE_MAX} 文字以内（検索結果で省略されるため）`
+      )
+    if (seoTitle === title) p.push("seoTitle が title と同じなら省略する")
+  }
   const status = str("status") as Topic["status"]
   if (status && !TOPIC_STATUSES.includes(status))
     p.push(`status は ${TOPIC_STATUSES.join("/")} のいずれか`)
@@ -354,6 +364,7 @@ export const validateTopic = (
   return {
     id,
     title,
+    seoTitle,
     description,
     lead,
     category,

@@ -54,7 +54,7 @@ export const generateMetadata = async ({
   const topic = getTopic((await params).id)
   if (!topic) return {}
   return pageMetadata({
-    title: topic.title,
+    title: topic.seoTitle ?? topic.title,
     description: topic.description,
     path: topicPath(topic.id),
     image: resolveImage(topic.thumbnail) ?? topicOgImagePath(topic.id),
@@ -476,7 +476,7 @@ const TopicPage = async ({ params }: Props) => {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: topic.title,
+          headline: topic.seoTitle ?? topic.title,
           description: topic.description,
           image: [absoluteUrl(thumbnail ?? topicOgImagePath(topic.id))],
           datePublished: topic.publishedAt,

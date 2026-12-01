@@ -236,6 +236,11 @@ export interface Editorial {
 export interface Topic {
   id: string
   title: string
+  /**
+   * 検索結果・SNS 共有用のタイトル（<title> と OGP に使う）。
+   * 省略時は title。ページ上の見出しやカードには使わない
+   */
+  seoTitle?: string
   description: string
   lead?: string
   category: string
