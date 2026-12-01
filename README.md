@@ -63,7 +63,7 @@ public/
 1. `content/templates/topic.template.json` を `content/topics/{id}.json` としてコピーする（`id` とファイル名を一致させる。半角英小文字・数字・ハイフン）
 2. 本文（`sections`）、登場人物（`participants`）、議論（`discussion`）、まとめ（`summary`）、出典（`sources`）を記入する
 3. 画像を `public/images/topics/{id}.webp` に置く（なくてもカテゴリ色のフォールバック画像が表示される）
-4. `pnpm dev` で確認し、編集部のファクトチェック後に `"status": "published"` にする
+4. `"status": "published"` で作成し、`pnpm test`・`pnpm build` が通ることを確認する（下書きを経由せず直接公開する）
 5. main に push すると自動でデプロイされる
 
 ポイント:
