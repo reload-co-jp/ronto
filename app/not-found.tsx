@@ -5,6 +5,8 @@ import { Prose } from "@/components/ui/Prose"
 export const metadata = {
   title: "ページが見つかりません",
   robots: { index: false },
+  // レイアウトの canonical（トップページ）を引き継がない
+  alternates: { canonical: null },
 }
 
 const NotFound = () => (

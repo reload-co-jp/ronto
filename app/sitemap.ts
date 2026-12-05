@@ -17,7 +17,7 @@ export const dynamic = "force-static"
  * ページ本文やデータを更新したら、ここも合わせて更新する。
  */
 const PAGE_UPDATED_AT = {
-  "/about/": "2026-11-18",
+  "/about/": "2026-12-05",
   "/sources/": "2026-11-04",
   "/privacy/": "2026-11-04",
   "/elections/": "2026-11-04",
