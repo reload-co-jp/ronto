@@ -8,7 +8,7 @@
   "type": "why",
   "status": "published",
   "publishedAt": "2026-11-18",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-05",
   "featured": false,
   "tags": ["政党", "選挙制度", "小選挙区", "比例代表"],
   "participants": [
@@ -31,7 +31,7 @@
         {
           "type": "paragraph",
           "text": "衆議院の定数は465人で、289人を小選挙区から、176人を全国11ブロックの比例代表から選びます。小選挙区と比例代表を別々に集計して組み合わせるこの方式を「小選挙区比例代表並立制」といい、1996年の総選挙から使われています。",
-          "sourceIds": ["s1", "s2"]
+          "sourceIds": ["s1", "s2", "s6"]
         },
         {
           "type": "paragraph",
@@ -103,7 +103,7 @@
       "text": "実は1990年代の政治改革のときも、「小選挙区を入れれば二大政党になって政権交代が起きやすくなる」という期待があったんだ。それで衆議院の選挙制度が大きく変わった。",
       "kind": "fact",
       "expression": "normal",
-      "sourceIds": ["s1"]
+      "sourceIds": ["s6"]
     },
     { "divider": "いまの選挙のしくみ" },
     {
@@ -260,10 +260,10 @@
   "sources": [
     {
       "id": "s1",
-      "title": "衆議院議員選挙の仕組み",
-      "url": "https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo02.html",
+      "title": "なるほど！選挙　選挙の種類（衆議院議員総選挙）",
+      "url": "https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo03.html",
       "publisher": "総務省",
-      "accessedAt": "2026-11-18"
+      "accessedAt": "2026-12-05"
     },
     {
       "id": "s2",
@@ -292,6 +292,13 @@
       "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
       "publisher": "衆議院",
       "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "s6",
+      "title": "政治改革後の選挙制度等に係る諸課題への対応について（大泉淳一）",
+      "url": "https://www.soumu.go.jp/main_content/000562329.pdf",
+      "publisher": "総務省",
+      "accessedAt": "2026-12-05"
     }
   ],
   "related": [
@@ -303,6 +310,6 @@
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-18",
-    "notes": "2026-11-18公開。得票率・議席は総務省「第51回衆議院議員総選挙・最高裁判所裁判官国民審査結果調」の党派別当選人数・党派別得票数で確認。定数削減法案が成立・修正されたら本文と updatedAt を更新する。"
+    "notes": "2026-11-18公開。得票率・議席は総務省「第51回衆議院議員総選挙・最高裁判所裁判官国民審査結果調」の党派別当選人数・党派別得票数で確認。定数削減法案が成立・修正されたら本文と updatedAt を更新する。 2026-12-05：s1 のURLが「選挙権と被選挙権」のページを指していたため「選挙の種類」のページに差し替え、並立制の導入時期の出典（s6）を追加。"
   }
 }
