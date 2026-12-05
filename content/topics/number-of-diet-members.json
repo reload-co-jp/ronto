@@ -238,7 +238,7 @@
       "accessedAt": "2026-11-16"
     }
   ],
-  "related": ["voter-turnout", "campaign-promises"],
+  "related": ["voter-turnout", "ldp-regional-strength", "campaign-promises"],
   "editorial": {
     "aiGenerated": true,
     "notes": "2026-11-16公開。定数は公職選挙法第4条で確認。3党提出法案（第222回国会 衆法第3号、11月12日受理）は審議経過情報で確認、比例31削減の内容と審議入り予定は NHK 報道による。法案本文が掲載されたら一次情報に差し替え、成立・修正があれば本文・knownFacts・updatedAt を更新すること",

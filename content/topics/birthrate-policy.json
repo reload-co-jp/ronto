@@ -438,7 +438,11 @@
       "accessedAt": "2026-12-01"
     }
   ],
-  "related": ["free-education", "tokyo-concentration"],
+  "related": [
+    "free-education",
+    "mandatory-paternity-leave",
+    "tokyo-concentration"
+  ],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-12-01",

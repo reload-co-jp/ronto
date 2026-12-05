@@ -43,6 +43,7 @@ content/
   topics/*.json          記事データ（1記事1ファイル）
   templates/topic.template.json  記事テンプレート（全フィールドの記入例）
   categories.json        カテゴリ定義
+  category-guides.json   カテゴリページの解説（概要・主な論点・用語・まず読みたい記事・関連カテゴリ）
   article-types.json     記事形式（WHY / DISCUSSION / BENEFIT / COMPARISON / ELECTION）
   personas.json          標準の登場人物（生活者・経済・社会保障・行政・地方・進行役）
   characters.json        公式キャラクター（4匹）のプロフィール・配色・画像
@@ -51,7 +52,8 @@ content/
 lib/
   types.ts               コンテンツの型定義
   validate.ts            記事データの検証（ビルド時に実行）
-  content.ts             読み込み・公開制御・関連記事・読了時間
+  content.ts             読み込み・公開制御・関連記事・読了時間・カテゴリ解説
+  inline-links.ts        本文内リンク記法 [テキスト](/path/) の解析
   seo.ts site.ts         メタデータ・サイト設定
 public/
   images/topics/         アイキャッチ画像（{id}.webp）
@@ -74,7 +76,11 @@ public/
 - 本文・議論・事実には `sourceIds` で出典を紐付けられ、本文中に [1] 形式の出典番号が表示される
 - 統計・制度には `asOf`（基準日）や対象期間を付ける。内容を更新したら `updatedAt` を更新する（記事上部に更新日が表示される）
 - `seoTitle` は検索結果（`<title>`・OGP・構造化データ）用のタイトル。表示タイトル `title` は短い問いかけのままにし、`seoTitle` には実際に検索されそうな語（例：「〇〇とは」「メリット・デメリット」「理由」「わかりやすく」）を前半に入れる。40字以内。記事本文で扱っていない語は入れない
-- `featured: true` でトップの注目トピックに表示。`related` で関連記事を明示指定（未指定時は同カテゴリ・共通タグから自動選択）
+- `answer`（`text` と任意の `points`）は記事冒頭の「先に結論」。問いへの答えを最初に示す。本文に出典のある内容だけで書く
+- 記事全体の `asOf` は「情報の基準日」として記事上部に表示する。審議中の法案や企業の経営体制など、状況が変わりうる記事に付ける
+- `sections` は雑談の前に番号付きの見出しで表示される。基本情報・背景、データ（調査時期・対象・出典付き）、事実と解釈・立場の違いを書き、雑談では基礎知識を繰り返さない
+- 本文（paragraph・callout・list）、雑談の発言、`answer.text` では `[説明的なリンクテキスト](/topics/{id}/)` の形でサイト内リンクを書ける。サイト内パス（`/` で始まり `/` で終わる）のみ許可し、存在しない記事・非公開記事へのリンクはビルドエラーになる。「こちら」などのリンクテキストは使わない
+- `featured: true` でトップの注目トピックに表示。`related` で関連記事を明示指定（指定順に表示）。足りない分は共通タグの多い記事から自動で補い、同じカテゴリというだけの記事は選ばない。本文中ですでにリンクしている記事は後回しにする
 - `readingTime` を省略すると本文量から自動算出
 
 ## 初期コンテンツの状況
@@ -82,7 +88,11 @@ public/
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
 - 公開（51本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
-- 国会審議中のテーマ（`consumption-tax`・`number-of-diet-members`・`selective-surname`）は、2026-11-16 時点の審議状況を記載。成立・修正があれば本文と `updatedAt` を更新する
+- 国会審議中のテーマ（`consumption-tax`・`number-of-diet-members`・`selective-surname`）は、2026-11-16 時点の審議状況を記載（`consumption-tax` は 2026-12-05 時点で参議院審議中・未成立と再確認）。成立・修正があれば本文と `updatedAt` を更新する
+
+## カテゴリページ
+
+`content/category-guides.json` にカテゴリ id ごとの解説を書く。`title`・`description` はカテゴリページの `<title>`・meta description になるため、カテゴリごとに固有の内容にする。`issues[].topicIds`・`featured` には記事 id、`related` にはカテゴリ id を入れる（存在しない id はビルドエラー。非公開記事は表示時に除外）。用語の説明など事実に関わる記述は、該当記事で出典を確認できる範囲にとどめる。
 
 ## ディスカッション（メインコンテンツ）の書き方
 

@@ -391,7 +391,7 @@
       "accessedAt": "2026-12-01"
     }
   ],
-  "related": ["elderly-medical-costs"],
+  "related": ["elderly-medical-costs", "selective-surname"],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-12-01",

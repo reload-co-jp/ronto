@@ -4,10 +4,15 @@
   "seoTitle": "〇〇は△△すべき？賛成・反対の論点をわかりやすく（任意。検索結果用。40字以内）",
   "description": "検索結果やカードに表示される概要（80〜120字程度）。",
   "lead": "記事冒頭のリード文。読者の素朴な疑問から始める。",
+  "answer": {
+    "text": "先に結論（任意）。検索した疑問への答えを2〜4文で。本文中では [アンカーテキスト](/topics/other-id/) の記法でサイト内リンクを張れる。",
+    "points": ["この記事で扱う論点1", "論点2"]
+  },
   "category": "economy",
   "type": "discussion",
   "publishedAt": "2026-11-01",
   "updatedAt": "2026-11-01",
+  "asOf": "2026-11-01",
   "status": "draft",
   "featured": false,
   "thumbnail": "/images/topics/topic-id.webp",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ReactNode } from "react"
 import {
@@ -6,7 +7,7 @@ import {
   StatusBadge,
   TypeBadge,
 } from "@/components/topic/Badges"
-import { Blocks } from "@/components/topic/Blocks"
+import { Blocks, LinkedText } from "@/components/topic/Blocks"
 import { Discussion } from "@/components/topic/Discussion"
 import { Participants } from "@/components/topic/Participants"
 import { SourceList } from "@/components/topic/SourceList"
@@ -155,13 +156,6 @@ const styles = css`
     padding-top: 44px;
   }
 
-  .Primer {
-    margin-top: 24px;
-    background: var(--c-surface);
-    border: 2px solid var(--c-ink);
-    border-radius: var(--radius);
-  }
-  .Primer_summary,
   .Cast_summary {
     cursor: pointer;
     list-style: none;
@@ -171,40 +165,58 @@ const styles = css`
     gap: 12px;
     font-weight: 700;
   }
-  .Primer_summary::-webkit-details-marker,
   .Cast_summary::-webkit-details-marker {
     display: none;
   }
-  .Primer_summary::after,
   .Cast_summary::after {
     content: "＋";
     color: var(--c-accent);
     font-weight: 800;
   }
-  .Primer[open] .Primer_summary::after,
   .Cast[open] .Cast_summary::after {
     content: "−";
   }
-  .Primer_summary {
-    padding: 16px 20px;
+  .Answer {
+    margin-top: 20px;
+    background: var(--c-surface);
+    border: 2px solid var(--c-ink);
+    border-radius: var(--radius);
+    box-shadow: 3px 3px 0 var(--c-ink);
+    padding: 18px 20px 20px;
+    display: grid;
+    gap: 10px;
   }
-  .Primer_hint {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 400;
+  .Answer_title {
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--c-accent);
+  }
+  .Answer_text {
+    line-height: 1.95;
+    font-weight: 700;
+  }
+  .Answer_sub {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-text-sub);
+    margin-top: 4px;
+  }
+  .Answer_points {
+    padding-left: 1.4em;
+    display: grid;
+    gap: 4px;
+    font-size: 0.92rem;
+  }
+  .Answer_points li::marker {
+    color: var(--c-accent);
+  }
+  .Article_byline {
+    font-size: 0.8rem;
     color: var(--c-text-sub);
   }
-  .Primer_body {
-    padding: 0 20px 24px;
-    display: grid;
-    gap: 28px;
-  }
-  .Primer_h3 {
-    font-size: 1.1rem;
-    margin-bottom: 12px;
-    padding-left: 10px;
-    border-left: 4px solid var(--c-accent);
-    line-height: 1.5;
+  .Article_byline a {
+    color: inherit;
   }
   .Cast {
     margin-bottom: 16px;
@@ -248,6 +260,9 @@ const styles = css`
     margin-top: 16px;
     line-height: 1.7;
   }
+  .Article_note--top {
+    margin: 0 0 12px;
+  }
 `
 
 interface Part {
@@ -262,12 +277,21 @@ const buildParts = (topic: Topic): Part[] => {
   const s = topic.summary
   const related = getRelatedTopics(topic).map(toCardData)
   const parts: (Part | false)[] = [
+    // 基礎知識・背景・事実・複数の立場の整理（雑談の前に読めるよう前半に置く）
+    ...topic.sections.map((sec) => ({
+      id: sec.id,
+      heading: sec.heading,
+      node: <Blocks blocks={sec.blocks} sources={topic.sources} />,
+    })),
     topic.discussion.length > 0 && {
       id: "discussion",
-      heading: "今日の雑談",
+      heading: "AIキャラクターの雑談で考える",
       className: "Article_section--discussion",
       node: (
         <>
+          <p className="Article_note Article_note--top">
+            ここからは、RonToのAIキャラクターによる架空の雑談です。上の解説をふまえて、立場の違うキャラクターが論点を掘り下げます。キャラクターの発言は実在の専門家の見解ではありません。
+          </p>
           {topic.participants.length > 0 && (
             <details className="Cast">
               <summary className="Cast_summary">
@@ -396,7 +420,22 @@ const TopicPage = async ({ params }: Props) => {
                 </time>
               </span>
             )}
+            {topic.asOf && (
+              <span>
+                情報の基準日{" "}
+                <time dateTime={topic.asOf}>{formatDate(topic.asOf)}</time>
+              </span>
+            )}
             <span>読了目安 {readingTimeOf(topic)}分</span>
+          </p>
+          <p className="Article_byline">
+            作成・編集：{site.name}編集部
+            {topic.editorial?.aiGenerated && (
+              <>
+                （<Link href="/about/#ai-content">AIを活用して作成</Link>
+                しています）
+              </>
+            )}
           </p>
           {topic.discussion.length > 0 && (
             <a className="Article_cta" href="#discussion">
@@ -404,6 +443,32 @@ const TopicPage = async ({ params }: Props) => {
             </a>
           )}
         </header>
+        {topic.answer && (
+          <section
+            className="Answer"
+            id="answer"
+            aria-labelledby="answer-heading"
+          >
+            <h2 className="Answer_title" id="answer-heading">
+              先に結論
+            </h2>
+            <p className="Answer_text">
+              <LinkedText text={topic.answer.text} />
+            </p>
+            {topic.answer.points && (
+              <>
+                <p className="Answer_sub">この記事で扱う主な論点</p>
+                <ul className="Answer_points">
+                  {topic.answer.points.map((pt, i) => (
+                    <li key={i}>
+                      <LinkedText text={pt} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        )}
         {thumbnail && (
           <div className="Article_thumb">
             <Thumbnail
@@ -414,33 +479,6 @@ const TopicPage = async ({ params }: Props) => {
               priority
             />
           </div>
-        )}
-
-        {topic.sections.length > 0 && (
-          <details className="Primer">
-            <summary className="Primer_summary">
-              <span>
-                話の前に：3分で予備知識
-                <span className="Primer_hint">
-                  {topic.sections.map((sec) => sec.heading).join("／")}
-                </span>
-              </span>
-            </summary>
-            <div className="Primer_body">
-              {topic.sections.map((sec) => (
-                <section
-                  key={sec.id}
-                  id={sec.id}
-                  aria-labelledby={`${sec.id}-heading`}
-                >
-                  <h2 className="Primer_h3" id={`${sec.id}-heading`}>
-                    {sec.heading}
-                  </h2>
-                  <Blocks blocks={sec.blocks} sources={topic.sources} />
-                </section>
-              ))}
-            </div>
-          </details>
         )}
 
         <details className="Toc">
