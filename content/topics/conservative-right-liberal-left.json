@@ -219,7 +219,11 @@
       "accessedAt": "2026-11-18"
     }
   ],
-  "related": ["two-party-system", "japanese-religiosity"],
+  "related": [
+    "two-party-system",
+    "independent-voters",
+    "politicians-shrine-visits"
+  ],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-18",

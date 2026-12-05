@@ -297,7 +297,8 @@
   "related": [
     "number-of-diet-members",
     "ldp-regional-strength",
-    "voter-turnout"
+    "voter-turnout",
+    "independent-voters"
   ],
   "editorial": {
     "aiGenerated": true,

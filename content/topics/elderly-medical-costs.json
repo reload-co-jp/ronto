@@ -445,7 +445,7 @@
       "accessedAt": "2026-12-01"
     }
   ],
-  "related": ["national-debt"],
+  "related": ["national-debt", "consumption-tax", "my-number"],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-12-01",

@@ -211,7 +211,11 @@
       "accessedAt": "2026-11-04"
     }
   ],
-  "related": ["campaign-promises", "number-of-diet-members"],
+  "related": [
+    "independent-voters",
+    "campaign-promises",
+    "number-of-diet-members"
+  ],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-04"

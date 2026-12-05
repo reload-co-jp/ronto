@@ -16,6 +16,7 @@ import {
   Topic,
   TopicCardData,
 } from "./types"
+import { stripInlineLinks } from "./inline-links"
 import { validateTopic } from "./validate"
 
 /**
@@ -61,6 +62,21 @@ export const loadAllTopics = (dir = TOPICS_DIR): Topic[] => {
     for (const r of t.related)
       if (!ids.has(r))
         throw new Error(`記事 ${t.id} の related に存在しない記事 ${r} がある`)
+  const publishedIds = new Set(
+    topics.filter((t) => t.status === "published").map((t) => t.id)
+  )
+  for (const t of topics)
+    for (const r of t.linkedTopicIds ?? []) {
+      if (!ids.has(r))
+        throw new Error(
+          `記事 ${t.id} の本文に存在しない記事 ${r} へのリンクがある`
+        )
+      // 公開記事から非公開記事へリンクすると本番で 404 になる
+      if (t.status === "published" && !publishedIds.has(r))
+        throw new Error(
+          `公開記事 ${t.id} の本文に非公開記事 ${r} へのリンクがある`
+        )
+    }
   if (dir === TOPICS_DIR) cache = topics
   return topics
 }
@@ -86,42 +102,61 @@ export const getFeaturedTopics = () =>
 export const getTopicsByCategory = (categoryId: string) =>
   getVisibleTopics().filter((t) => t.category === categoryId)
 
-/** 関連記事: 明示指定 → 同カテゴリ → タグ共通 の順に最大 limit 件 */
+/**
+ * 関連記事: 明示指定（related の順）→ 共通タグの多い順 に最大 limit 件。
+ * カテゴリが同じというだけの記事は関連性が低いことが多いため自動では選ばない。
+ * 共通タグが同数なら同カテゴリ・本文中でリンクしていない記事を優先する。
+ */
 export const getRelatedTopics = (topic: Topic, limit = 3): Topic[] => {
   const visible = getVisibleTopics().filter((t) => t.id !== topic.id)
-  const score = (t: Topic) =>
-    (topic.related.includes(t.id) ? 100 : 0) +
-    (t.category === topic.category ? 10 : 0) +
-    t.tags.filter((tag) => topic.tags.includes(tag)).length
-  return visible
-    .map((t) => ({ t, s: score(t) }))
-    .filter(({ s }) => s > 0)
-    .sort((a, b) => b.s - a.s || byNewest(a.t, b.t))
-    .slice(0, limit)
+  const explicit = topic.related
+    .map((id) => visible.find((t) => t.id === id))
+    .filter((t): t is Topic => Boolean(t))
+  const linked = new Set(topic.linkedTopicIds ?? [])
+  const byTags = visible
+    .filter((t) => !topic.related.includes(t.id))
+    .map((t) => ({
+      t,
+      shared: t.tags.filter((tag) => topic.tags.includes(tag)).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        Number(b.t.category === topic.category) -
+          Number(a.t.category === topic.category) ||
+        Number(linked.has(a.t.id)) - Number(linked.has(b.t.id)) ||
+        byNewest(a.t, b.t)
+    )
     .map(({ t }) => t)
+  return [...explicit, ...byTags].slice(0, limit)
 }
 
 const collectText = (t: Topic): string =>
-  [
-    t.lead,
-    ...t.sections.flatMap((s) =>
-      s.blocks.flatMap((b) =>
-        b.type === "list"
-          ? b.items
-          : b.type === "figures"
-            ? b.items.map((f) => `${f.label}${f.value}${f.note ?? ""}`)
-            : [b.text]
-      )
-    ),
-    ...t.discussion.map((d) => ("text" in d ? d.text : "")),
-    ...Object.values(t.summary).flatMap((v) =>
-      (v as unknown[]).map((x) =>
-        typeof x === "string" ? x : Object.values(x as object).join("")
-      )
-    ),
-    ...t.takeaways,
-    ...t.furtherQuestions,
-  ].join("")
+  stripInlineLinks(
+    [
+      t.lead,
+      t.answer?.text,
+      ...(t.answer?.points ?? []),
+      ...t.sections.flatMap((s) =>
+        s.blocks.flatMap((b) =>
+          b.type === "list"
+            ? b.items
+            : b.type === "figures"
+              ? b.items.map((f) => `${f.label}${f.value}${f.note ?? ""}`)
+              : [b.text]
+        )
+      ),
+      ...t.discussion.map((d) => ("text" in d ? d.text : "")),
+      ...Object.values(t.summary).flatMap((v) =>
+        (v as unknown[]).map((x) =>
+          typeof x === "string" ? x : Object.values(x as object).join("")
+        )
+      ),
+      ...t.takeaways,
+      ...t.furtherQuestions,
+    ].join("")
+  )
 
 /** 読了目安（分）。データに指定がなければ 1分=500字 で算出 */
 export const readingTimeOf = (t: Topic) =>
@@ -174,7 +209,7 @@ export const toCardData = (t: Topic): TopicCardData => ({
   messageCount: t.discussion.filter((d) => "speaker" in d).length,
   firstMessage: (() => {
     const m = t.discussion.find((d): d is DiscussionMessage => "speaker" in d)
-    return m ? { speaker: m.speaker, text: m.text } : null
+    return m ? { speaker: m.speaker, text: stripInlineLinks(m.text) } : null
   })(),
 })
 

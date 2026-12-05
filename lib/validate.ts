@@ -14,6 +14,7 @@ import {
   TOPIC_STATUSES,
   Topic,
 } from "./types"
+import { inlineLinksOf } from "./inline-links"
 
 /**
  * 記事 JSON の検証。ビルド時に実行され、不正なデータがあればビルドを失敗させる。
@@ -33,6 +34,19 @@ export class TopicValidationError extends Error {
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+/** 記事ページで使う見出し id（sections の id と重複させない） */
+export const RESERVED_SECTION_IDS = [
+  "answer",
+  "discussion",
+  "points",
+  "pros-cons",
+  "impacts",
+  "learned",
+  "further",
+  "sources",
+  "related",
+]
+
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 /** seoTitle の上限文字数。「 | RonTo」を含めて検索結果に収まりやすい長さ */
 export const SEO_TITLE_MAX = 40
@@ -76,6 +90,8 @@ export const validateTopic = (
   ctx: Context
 ): Topic => {
   const p: string[] = []
+  /** 定義順の都合で後から検査するリンク */
+  const checkLinksLater: [string, string][] = []
   if (!isObj(raw))
     throw new TopicValidationError(file, ["オブジェクトではない"])
 
@@ -139,6 +155,24 @@ export const validateTopic = (
   const published = status === "published"
   const description = str("description", published) ?? ""
   const lead = str("lead", false)
+  let answer: Topic["answer"]
+  if (raw.answer !== undefined) {
+    const a = raw.answer
+    if (!isObj(a) || !isStr(a.text) || a.text === "")
+      p.push("answer は text が必須")
+    else if (a.points !== undefined && !isStrArr(a.points))
+      p.push("answer.points は文字列の配列")
+    else {
+      checkLinksLater.push(["answer.text", a.text])
+      answer = {
+        text: a.text,
+        ...(isStrArr(a.points) && a.points.length > 0
+          ? { points: a.points }
+          : {}),
+      }
+    }
+  }
+  const asOf = date("asOf", raw.asOf)
   const publishedAt = date("publishedAt", raw.publishedAt)
   const updatedAt = date("updatedAt", raw.updatedAt)
   const thumbnail = str("thumbnail", false)
@@ -176,6 +210,9 @@ export const validateTopic = (
     for (const sid of ids)
       if (!sourceIds.has(sid)) p.push(`${where} が未定義の出典 ${sid} を参照`)
   }
+
+  /** 本文中リンクが参照する記事 id（存在確認は lib/content.ts で行う） */
+  const linkedTopicIds: string[] = []
 
   const participants: Participant[] = arr("participants", (v, i) => {
     if (!isObj(v)) {
@@ -224,6 +261,23 @@ export const validateTopic = (
   }).filter(Boolean)
   const speakerIds = new Set(participants.map((x) => x.id))
 
+  const checkLinks = (where: string, text: unknown) => {
+    if (!isStr(text)) return
+    for (const { href } of inlineLinksOf(text))
+      if (!/^\/(?!\/)/.test(href) || !href.endsWith("/"))
+        p.push(
+          `${where} のリンク ${href} はサイト内パス（/ で始まり / で終わる）`
+        )
+      else if (href.startsWith("/topics/") && href !== "/topics/")
+        linkedTopicIds.push(href.replace(/^\/topics\/|\/$/g, ""))
+      else if (
+        href.startsWith("/categories/") &&
+        href !== "/categories/" &&
+        !ctx.categoryIds.has(href.replace(/^\/categories\/|\/$/g, ""))
+      )
+        p.push(`${where} のリンク ${href} のカテゴリが存在しない`)
+  }
+
   const block = (b: unknown, where: string): Block => {
     if (!isObj(b)) {
       p.push(`${where} はオブジェクト`)
@@ -234,9 +288,12 @@ export const validateTopic = (
       case "callout":
         if (!isStr(b.text)) p.push(`${where}.text は必須`)
         checkRefs(where, b.sourceIds)
+        checkLinks(where, b.text)
         break
       case "list":
         if (!isStrArr(b.items)) p.push(`${where}.items は文字列の配列`)
+        else
+          b.items.forEach((item, j) => checkLinks(`${where}.items[${j}]`, item))
         break
       case "figures":
         if (!Array.isArray(b.items)) p.push(`${where}.items は配列`)
@@ -263,6 +320,8 @@ export const validateTopic = (
       p.push(`sections[${i}] は id・heading・blocks が必須`)
       return null as unknown as Section
     }
+    if (RESERVED_SECTION_IDS.includes(s.id))
+      p.push(`sections[${i}].id (${s.id}) は記事ページの見出しと重複する`)
     return {
       id: s.id,
       heading: s.heading,
@@ -291,6 +350,7 @@ export const validateTopic = (
         `discussion[${i}].expression は ${CHARACTER_EXPRESSIONS.join("/")} のいずれか`
       )
     checkRefs(`discussion[${i}]`, d.sourceIds)
+    checkLinks(`discussion[${i}]`, d.text)
     return d as unknown as DiscussionItem
   })
 
@@ -347,6 +407,8 @@ export const validateTopic = (
     return isStrArr(v) ? v : []
   }
 
+  for (const [where, text] of checkLinksLater) checkLinks(where, text)
+
   // 公開記事は「中身のある記事」であることを保証する
   if (published) {
     if (!publishedAt) p.push("公開記事には publishedAt が必須")
@@ -367,10 +429,12 @@ export const validateTopic = (
     seoTitle,
     description,
     lead,
+    ...(answer ? { answer } : {}),
     category,
     type,
     publishedAt,
     updatedAt,
+    ...(asOf ? { asOf } : {}),
     status,
     featured: raw.featured === true,
     readingTime: readingTime as number | undefined,
@@ -385,6 +449,7 @@ export const validateTopic = (
     furtherQuestions: strArrField("furtherQuestions"),
     sources,
     related: strArrField("related"),
+    linkedTopicIds: [...new Set(linkedTopicIds)],
     editorial: isObj(raw.editorial)
       ? (raw.editorial as unknown as Topic["editorial"])
       : undefined,

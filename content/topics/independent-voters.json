@@ -236,7 +236,12 @@
       "accessedAt": "2026-11-18"
     }
   ],
-  "related": ["voter-turnout", "two-party-system"],
+  "related": [
+    "voter-turnout",
+    "two-party-system",
+    "conservative-right-liberal-left",
+    "ldp-regional-strength"
+  ],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-18",
