@@ -4,6 +4,8 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   categories,
+  categoryGuideIds,
+  getCategoryGuide,
   getRelatedTopics,
   getVisibleTopics,
   loadAllTopics,
@@ -194,6 +196,26 @@ describe("getRelatedTopics", () => {
       for (const r of related.slice(visibleRelated.length))
         expect(r.tags.some((tag) => t.tags.includes(tag))).toBe(true)
     }
+  })
+})
+
+describe("getCategoryGuide", () => {
+  it("すべてのカテゴリに解説があり、記事・関連カテゴリの指定が正しい", () => {
+    expect(categoryGuideIds().sort()).toEqual(
+      categories.map((c) => c.id).sort()
+    )
+    for (const c of categories) {
+      const guide = getCategoryGuide(c.id)!
+      expect(guide.issues.length).toBeGreaterThan(0)
+      expect(guide.basics.length).toBeGreaterThan(0)
+      expect(guide.featuredTopics.length).toBeGreaterThan(0)
+    }
+  })
+
+  it("カテゴリごとに異なる title・description を持つ", () => {
+    const guides = categories.map((c) => getCategoryGuide(c.id)!)
+    expect(new Set(guides.map((g) => g.title)).size).toBe(guides.length)
+    expect(new Set(guides.map((g) => g.description)).size).toBe(guides.length)
   })
 })
 

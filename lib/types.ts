@@ -37,6 +37,20 @@ export interface Category {
   color: string
 }
 
+/** カテゴリページの解説（content/category-guides.json） */
+export interface CategoryGuide {
+  /** ページタイトル（<title>・h1） */
+  title: string
+  description: string
+  intro: string[]
+  issues: { title: string; text: string; topicIds: string[] }[]
+  basics: { term: string; text: string }[]
+  /** まず読みたい記事 */
+  featured: string[]
+  /** 関連するカテゴリ */
+  related: string[]
+}
+
 export interface ArticleType {
   id: ArticleTypeId
   /** 大文字の種別コード（WHY など） */

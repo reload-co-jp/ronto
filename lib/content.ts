@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import articleTypesJson from "@/content/article-types.json"
 import categoriesJson from "@/content/categories.json"
+import categoryGuidesJson from "@/content/category-guides.json"
 import articlePlansJson from "@/content/article-plans.json"
 import personasJson from "@/content/personas.json"
 import { characters } from "./characters"
@@ -11,6 +12,7 @@ import {
   ArticleType,
   ArticleTypeId,
   Category,
+  CategoryGuide,
   DiscussionMessage,
   Persona,
   Topic,
@@ -101,6 +103,42 @@ export const getFeaturedTopics = () =>
 
 export const getTopicsByCategory = (categoryId: string) =>
   getVisibleTopics().filter((t) => t.category === categoryId)
+
+const categoryGuides = categoryGuidesJson as Record<string, CategoryGuide>
+
+/**
+ * カテゴリページの解説。記事・カテゴリ id の誤りはビルド時に例外にする。
+ * 非公開の記事は表示時に除く（下書き記事を挙げておけるように）。
+ */
+export const getCategoryGuide = (categoryId: string) => {
+  const guide = categoryGuides[categoryId]
+  if (!guide) return undefined
+  const all = new Map(loadAllTopics().map((t) => [t.id, t]))
+  const errors: string[] = []
+  const topicIds = [
+    ...guide.featured,
+    ...guide.issues.flatMap((i) => i.topicIds),
+  ]
+  for (const id of topicIds)
+    if (!all.has(id)) errors.push(`記事 ${id} が存在しない`)
+  for (const id of guide.related)
+    if (!getCategory(id) || id === categoryId)
+      errors.push(`関連カテゴリ ${id} が不正`)
+  if (errors.length)
+    throw new Error(
+      `category-guides.json (${categoryId}): ${errors.join(", ")}`
+    )
+  const visible = (ids: string[]) =>
+    ids.map((id) => getTopic(id)).filter((t): t is Topic => !!t)
+  return {
+    ...guide,
+    featuredTopics: visible(guide.featured),
+    issues: guide.issues.map((i) => ({ ...i, topics: visible(i.topicIds) })),
+    relatedCategories: guide.related.map((id) => getCategory(id)!),
+  }
+}
+
+export const categoryGuideIds = () => Object.keys(categoryGuides)
 
 /**
  * 関連記事: 明示指定（related の順）→ 共通タグの多い順 に最大 limit 件。
