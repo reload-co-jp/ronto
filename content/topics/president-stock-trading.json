@@ -18,7 +18,7 @@
   "type": "discussion",
   "status": "published",
   "publishedAt": "2026-11-26",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-12",
   "featured": false,
   "tags": ["アメリカ", "大統領", "株式投資", "利益相反", "政治倫理"],
   "participants": [
@@ -208,7 +208,7 @@
     { "divider": "日本だとどうなの？" },
     {
       "speaker": "otter",
-      "text": "ちなみに、日本の総理大臣や大臣はどうなってるの？",
+      "text": "逆に聞くけど、日本の総理大臣や大臣は、株の売り買いをしてないって言い切れるの？",
       "kind": "question",
       "expression": "normal"
     },
@@ -233,8 +233,14 @@
       "sourceIds": ["s1", "s8"]
     },
     {
+      "speaker": "otter",
+      "text": "じゃあ極端な話、大統領も大臣も、就任するときに全財産を手放して、任期中は給料だけで暮らすことにしたら？ これなら疑われようがないよね。",
+      "kind": "hypothetical",
+      "expression": "surprised"
+    },
+    {
       "speaker": "penguin",
-      "text": "一方で、資産を全部手放すよう求めると、お金持ちや事業をしている人が政治の道を選びにくくなる、という反論もある。ルールを厳しくすれば解決、とも言い切れないね。",
+      "text": "疑われはしないけど、それはそれで問題がある。資産を全部手放すよう求めると、お金持ちや事業をしている人が政治の道を選びにくくなる、という反論もあるんだ。ルールを厳しくすれば解決、とも言い切れないね。",
       "kind": "rebuttal",
       "expression": "thinking"
     },
@@ -392,6 +398,6 @@
   "related": ["political-funding", "politicians-industry-groups"],
   "editorial": {
     "aiGenerated": true,
-    "notes": "下書き（2026-11-26作成）。要確認：(1) s8 内閣官房PDFは取得時404。条文（第1(3) 株式等の取引自粛・信託）は衆議院質問主意書（https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a155025.htm）の引用で確認。現行URLと2026年1月改正後の条文を確認して差し替え (2) s7 CBSの記事本文は未取得。8対7・次の任期から適用は検索結果と上院委員会資料（https://www.hsgac.senate.gov/wp-content/uploads/Committee-Passed-Member-Trading-Ban-Bill-Text.pdf）で要確認。タイトル・日付も要確認 (3) 上院でのStop Insider Trading Act採決（2026年9月30日に53対47で不成立との報道あり）は一次情報未確認のため本文に入れていない (4) Bloombergの「17か月で約2万9,000件」は取得できず未使用 (5) ペンギンの憲法上の論点・資産売却義務への反論は一般論。具体的な学説・公的資料を出典にするなら追記 (6) Euronewsの「息子2人が資産を運用」は同社の記述でホワイトハウスの説明ではないため使っていない"
+    "notes": "下書き（2026-11-26作成）。要確認：(1) s8 内閣官房PDFは取得時404。条文（第1(3) 株式等の取引自粛・信託）は衆議院質問主意書（https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/a155025.htm）の引用で確認。現行URLと2026年1月改正後の条文を確認して差し替え (2) s7 CBSの記事本文は未取得。8対7・次の任期から適用は検索結果と上院委員会資料（https://www.hsgac.senate.gov/wp-content/uploads/Committee-Passed-Member-Trading-Ban-Bill-Text.pdf）で要確認。タイトル・日付も要確認 (3) 上院でのStop Insider Trading Act採決（2026年9月30日に53対47で不成立との報道あり）は一次情報未確認のため本文に入れていない (4) Bloombergの「17か月で約2万9,000件」は取得できず未使用 (5) ペンギンの憲法上の論点・資産売却義務への反論は一般論。具体的な学説・公的資料を出典にするなら追記 (6) Euronewsの「息子2人が資産を運用」は同社の記述でホワイトハウスの説明ではないため使っていない 2026-12-12 議論パートに「もしも」の仮定と鋭い質問を追加（もし大統領や大臣に全財産を手放させたら）。事実関係は既存の出典の範囲内で、今回あらためて最新状況は確認していない。"
   }
 }
