@@ -4,6 +4,7 @@ import {
   Character,
   CHARACTER_EXPRESSIONS,
   DiscussionItem,
+  DiscussionMessage,
   ICON_NAMES,
   MESSAGE_KINDS,
   Participant,
@@ -353,6 +354,14 @@ export const validateTopic = (
     checkLinks(`discussion[${i}]`, d.text)
     return d as unknown as DiscussionItem
   })
+
+  // 「もしも」の仮定は、後続の発言で検証されないまま議論を終えない
+  const messages = discussion.filter(
+    (d): d is DiscussionMessage => "speaker" in d
+  )
+  const last = messages[messages.length - 1]
+  if (last?.kind === "hypothetical")
+    p.push("discussion の最後の発言を hypothetical（もしも）にしない")
 
   let scene: Topic["scene"]
   if (raw.scene !== undefined) {

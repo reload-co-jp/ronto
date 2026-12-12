@@ -109,6 +109,12 @@
       "expression": "confused"
     },
     {
+      "speaker": "otter",
+      "text": "極端な仮定（もし〇〇がゼロ／全員／明日から だったら？）で論点をあぶり出す。仮定には kind: hypothetical を付けると「もしも」ラベルで表示される。仮定のあとには、出典のある事実で検証する発言を必ず続ける。",
+      "kind": "hypothetical",
+      "expression": "surprised"
+    },
+    {
       "speaker": "consumer",
       "text": "相手の意見を踏まえた質問や反論も入れる。事実を述べる発言には出典を付ける。",
       "kind": "fact",

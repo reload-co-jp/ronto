@@ -189,6 +189,11 @@ const styles = css`
     background: var(--c-ink);
     color: #fff;
   }
+  .Msg_kind--hypothetical {
+    background: var(--c-yellow);
+    color: var(--c-ink);
+    border: 1.5px dashed var(--c-ink);
+  }
   .Msg_bubble {
     position: relative;
     background: var(--bubble-bg);
@@ -380,7 +385,9 @@ export const Discussion = ({
                   )}
                   {p.nickname && <span className="Msg_role">{p.name}</span>}
                   {item.kind && (
-                    <span className="Msg_kind">{MESSAGE_KINDS[item.kind]}</span>
+                    <span className={`Msg_kind Msg_kind--${item.kind}`}>
+                      {MESSAGE_KINDS[item.kind]}
+                    </span>
                   )}
                 </p>
                 <div className="Msg_bubble">

@@ -119,6 +119,26 @@ describe("validateTopic", () => {
     }
   })
 
+  it("「もしも」の仮定で議論を終えることはできない", () => {
+    const participants = [{ id: "a", character: "otter" }]
+    const hypo = { speaker: "a", text: "もし〜なら？", kind: "hypothetical" }
+    const reply = { speaker: "a", text: "それは〜", kind: "rebuttal" }
+    expect(() =>
+      validateTopic(
+        { ...base, participants, discussion: [reply, hypo] },
+        "sample.json",
+        ctx
+      )
+    ).toThrow(/hypothetical/)
+    expect(
+      validateTopic(
+        { ...base, participants, discussion: [hypo, reply] },
+        "sample.json",
+        ctx
+      ).discussion
+    ).toHaveLength(2)
+  })
+
   it("id とファイル名の不一致を検出する", () => {
     expect(() => validateTopic(base, "other.json", ctx)).toThrow(/ファイル名/)
   })

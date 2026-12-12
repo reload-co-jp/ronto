@@ -92,6 +92,19 @@
       "sourceIds": ["soumu-ritu"]
     },
     {
+      "speaker": "otter",
+      "text": "もしもだよ。次の選挙で、20代が全員投票に行ったらどうなるの？",
+      "kind": "hypothetical",
+      "expression": "surprised"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "現実にはまずありえないけど、思考実験としてはおもしろいね。政治家は次も当選したいから、若い世代の課題を競って公約に入れるようになるかもしれない。逆に言えば、いまの低い投票率は「若い世代の課題は後回しでも大丈夫」というメッセージとして届きかねないんだ。",
+      "kind": "idea",
+      "expression": "thinking",
+      "sourceIds": ["soumu-ritu"]
+    },
+    {
       "narration": "ケーキセットが運ばれてくる。"
     },
     {
@@ -109,8 +122,9 @@
     },
     {
       "speaker": "otter",
-      "text": "でも、入れたい人がいないときはどうすればいいの？",
-      "kind": "question"
+      "text": "意地悪な言い方になるけど、よく分からないまま投票するくらいなら、行かないほうが誠実じゃない？入れたい人もいないし。",
+      "kind": "question",
+      "expression": "confused"
     },
     {
       "speaker": "penguin",
@@ -218,11 +232,12 @@
   ],
   "editorial": {
     "aiGenerated": true,
-    "factCheckedAt": "2026-11-04"
+    "factCheckedAt": "2026-11-04",
+    "notes": "2026-12-12 議論パートに「もしも」（20代が全員投票したら）と鋭い質問を追加。"
   },
   "lead": "選挙のたびに「投票率が低い」というニュースが流れます。特に若い世代の投票率は低い傾向にあります。選挙に行かないと、私たちの暮らしにどんな影響があるのでしょうか。",
   "publishedAt": "2026-11-04",
-  "updatedAt": "2026-11-04",
+  "updatedAt": "2026-12-12",
   "scene": {
     "emoji": "☕",
     "place": "選挙前の週末のカフェ",

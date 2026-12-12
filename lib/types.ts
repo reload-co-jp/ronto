@@ -173,6 +173,8 @@ export interface Section {
 /** 発言の種類。チャット上に小さなラベルとして表示される */
 export const MESSAGE_KINDS = {
   question: "質問",
+  /** 極端な仮定で論点をあぶり出す発言。事実ではないことを示すため専用ラベルで表示する */
+  hypothetical: "もしも",
   rebuttal: "反論",
   agree: "共感",
   fact: "事実確認",
