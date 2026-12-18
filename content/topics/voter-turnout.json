@@ -1,6 +1,7 @@
 {
   "id": "voter-turnout",
   "title": "選挙に行かないと何が起こる？",
+  "seoTitle": "選挙に行かないとどうなる？若者の投票率が低い影響をわかりやすく",
   "description": "「自分ひとりが投票しても変わらない」と感じたことはありませんか。投票に行かないと何が起きるのか、投票率の世代差、投票しやすくする仕組みを、選挙の前に整理します。",
   "category": "politics",
   "type": "election",
@@ -91,6 +92,19 @@
       "sourceIds": ["soumu-ritu"]
     },
     {
+      "speaker": "otter",
+      "text": "もしもだよ。次の選挙で、20代が全員投票に行ったらどうなるの？",
+      "kind": "hypothetical",
+      "expression": "surprised"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "現実にはまずありえないけど、思考実験としてはおもしろいね。政治家は次も当選したいから、若い世代の課題を競って公約に入れるようになるかもしれない。逆に言えば、いまの低い投票率は「若い世代の課題は後回しでも大丈夫」というメッセージとして届きかねないんだ。",
+      "kind": "idea",
+      "expression": "thinking",
+      "sourceIds": ["soumu-ritu"]
+    },
+    {
       "narration": "ケーキセットが運ばれてくる。"
     },
     {
@@ -108,8 +122,9 @@
     },
     {
       "speaker": "otter",
-      "text": "でも、入れたい人がいないときはどうすればいいの？",
-      "kind": "question"
+      "text": "意地悪な言い方になるけど、よく分からないまま投票するくらいなら、行かないほうが誠実じゃない？入れたい人もいないし。",
+      "kind": "question",
+      "expression": "confused"
     },
     {
       "speaker": "penguin",
@@ -124,6 +139,61 @@
       "text": "投票所が遠いとか、移動手段がないって人もいるよね。期日前投票所を商業施設や大学に置く自治体もあるけど、まだ地域差があるんだ。選挙の事務は自治体の仕事だから、私たちも工夫を続けないと。",
       "kind": "idea",
       "sourceIds": ["soumu-naruhodo"]
+    },
+    {
+      "divider": "深掘り：なぜ若い世代は投票に行かない？"
+    },
+    {
+      "speaker": "otter",
+      "text": "そもそも、なんで若い世代ほど投票に行かないの？",
+      "kind": "question",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "いくつも理由があるけど、引っ越しが多くて住民票と住んでいる場所が違ったり、仕事や学校で忙しかったり、行く手間が大きいことも一因だと言われているね。",
+      "expression": "normal"
+    },
+    {
+      "speaker": "otter",
+      "text": "手間だけ？ 関心がないからじゃなくて？",
+      "kind": "question",
+      "expression": "normal"
+    },
+    {
+      "speaker": "penguin",
+      "text": "手間と関心は、つながっていると思う。政治が自分の暮らしに関係していると感じられないと、少しの手間でも行かない理由になる。そして若い世代が行かないと、政治家も若い世代向けの政策を出しにくい。だから、ますます関係ないと感じる。そういう循環があるんだ。",
+      "kind": "idea",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "hamster",
+      "text": "だったら、スマホで投票できるようにすれば、一気に解決じゃない？",
+      "kind": "idea",
+      "expression": "normal"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "手間は減るね。でも、本人が自分の意思で投票したかを確かめるのが難しい。家族や周りの人に見られながら、圧力を受けて投票するおそれもあるんだ。",
+      "kind": "rebuttal",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "hamster",
+      "text": "期日前投票所を増やすのだって限界があるよ。仕組みを変えないで、関心を持ってって言うだけじゃ、変わらないと思う。",
+      "kind": "rebuttal",
+      "expression": "serious"
+    },
+    {
+      "speaker": "penguin",
+      "text": "仕組みを変えても、関心がなければ結局行かない人もいる。両方が必要だけど、どちらを先にするかは悩ましいね。",
+      "kind": "rebuttal",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "otter",
+      "text": "投票の仕組みを変えるのが先か、関心を育てるのが先か。ここは意見が割れたね。",
+      "expression": "thinking"
     },
     {
       "speaker": "otter",
@@ -183,7 +253,8 @@
     "openQuestions": [
       "若い世代の投票率を上げるために、どんな方法が効果的か",
       "インターネット投票など、新しい投票方法を導入すべきか",
-      "投票率の低さが、実際の政策にどの程度影響しているか"
+      "投票率の低さが、実際の政策にどの程度影響しているか",
+      "投票率を上げるために、ネット投票などで仕組みを変えるべきか、政治への関心を育てることを優先すべきか（議論でも意見が割れた）"
     ]
   },
   "takeaways": [
@@ -210,14 +281,19 @@
       "accessedAt": "2026-11-04"
     }
   ],
-  "related": ["campaign-promises", "number-of-diet-members"],
+  "related": [
+    "independent-voters",
+    "campaign-promises",
+    "number-of-diet-members"
+  ],
   "editorial": {
     "aiGenerated": true,
-    "factCheckedAt": "2026-11-04"
+    "factCheckedAt": "2026-11-04",
+    "notes": "2026-12-12 議論パートに「もしも」（20代が全員投票したら）と鋭い質問を追加。 2026-12-12 議論に「深掘り」パート（なぜの連鎖・再反論・割れたままの論点）を追加し、openQuestions に割れた論点を追記。"
   },
   "lead": "選挙のたびに「投票率が低い」というニュースが流れます。特に若い世代の投票率は低い傾向にあります。選挙に行かないと、私たちの暮らしにどんな影響があるのでしょうか。",
   "publishedAt": "2026-11-04",
-  "updatedAt": "2026-11-04",
+  "updatedAt": "2026-12-12",
   "scene": {
     "emoji": "☕",
     "place": "選挙前の週末のカフェ",

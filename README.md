@@ -43,6 +43,7 @@ content/
   topics/*.json          記事データ（1記事1ファイル）
   templates/topic.template.json  記事テンプレート（全フィールドの記入例）
   categories.json        カテゴリ定義
+  category-guides.json   カテゴリページの解説（概要・主な論点・用語・まず読みたい記事・関連カテゴリ）
   article-types.json     記事形式（WHY / DISCUSSION / BENEFIT / COMPARISON / ELECTION）
   personas.json          標準の登場人物（生活者・経済・社会保障・行政・地方・進行役）
   characters.json        公式キャラクター（4匹）のプロフィール・配色・画像
@@ -51,7 +52,8 @@ content/
 lib/
   types.ts               コンテンツの型定義
   validate.ts            記事データの検証（ビルド時に実行）
-  content.ts             読み込み・公開制御・関連記事・読了時間
+  content.ts             読み込み・公開制御・関連記事・読了時間・カテゴリ解説
+  inline-links.ts        本文内リンク記法 [テキスト](/path/) の解析
   seo.ts site.ts         メタデータ・サイト設定
 public/
   images/topics/         アイキャッチ画像（{id}.webp）
@@ -63,7 +65,7 @@ public/
 1. `content/templates/topic.template.json` を `content/topics/{id}.json` としてコピーする（`id` とファイル名を一致させる。半角英小文字・数字・ハイフン）
 2. 本文（`sections`）、登場人物（`participants`）、議論（`discussion`）、まとめ（`summary`）、出典（`sources`）を記入する
 3. 画像を `public/images/topics/{id}.webp` に置く（なくてもカテゴリ色のフォールバック画像が表示される）
-4. `pnpm dev` で確認し、編集部のファクトチェック後に `"status": "published"` にする
+4. `"status": "published"` で作成し、`pnpm test`・`pnpm build` が通ることを確認する（下書きを経由せず直接公開する）
 5. main に push すると自動でデプロイされる
 
 ポイント:
@@ -71,17 +73,28 @@ public/
 - `status`：`draft`（下書き・本番非表示）／`published`（公開）／`archived`（非公開）。本番には `published` だけが出力され、それ以外の URL は 404 になる
 - 公開記事は `publishedAt`・`sources`・`sections`・`discussion`・`summary.points` が必須。満たさない場合はビルドとテストが失敗する
 - 登場人物は `{ "id": "consumer", "persona": "consumer" }` のように `personas.json` を参照でき、`name`・`stance` などを記事ごとに上書きできる。テーマに応じて独自の役割も定義可能
+- 議論の発言には `kind`（質問・もしも・反論・共感・事実確認・提案・まとめ）を付けられる。`hypothetical`（もしも）は「もし消費税がゼロなら？」のような極端な仮定で論点をあぶり出す発言で、事実と区別できるよう専用ラベルで表示する。仮定のあとには出典のある事実で検証する発言を続け、仮定で議論を終えない（検証でエラーになる）
+- 議論の終盤には「深掘り：〜」の区切りで、「なぜ？」の連鎖と反論の応酬を経て、意見が割れたまま終わる論点を置く。その論点は `summary.openQuestions` にも記載する
 - 本文・議論・事実には `sourceIds` で出典を紐付けられ、本文中に [1] 形式の出典番号が表示される
 - 統計・制度には `asOf`（基準日）や対象期間を付ける。内容を更新したら `updatedAt` を更新する（記事上部に更新日が表示される）
-- `featured: true` でトップの注目トピックに表示。`related` で関連記事を明示指定（未指定時は同カテゴリ・共通タグから自動選択）
+- `seoTitle` は検索結果（`<title>`・OGP・構造化データ）用のタイトル。表示タイトル `title` は短い問いかけのままにし、`seoTitle` には実際に検索されそうな語（例：「〇〇とは」「メリット・デメリット」「理由」「わかりやすく」）を前半に入れる。40字以内。記事本文で扱っていない語は入れない
+- `answer`（`text` と任意の `points`）は記事冒頭の「先に結論」。問いへの答えを最初に示す。本文に出典のある内容だけで書く
+- 記事全体の `asOf` は「情報の基準日」として記事上部に表示する。審議中の法案や企業の経営体制など、状況が変わりうる記事に付ける
+- `sections` は雑談の前に番号付きの見出しで表示される。基本情報・背景、データ（調査時期・対象・出典付き）、事実と解釈・立場の違いを書き、雑談では基礎知識を繰り返さない
+- 本文（paragraph・callout・list）、雑談の発言、`answer.text` では `[説明的なリンクテキスト](/topics/{id}/)` の形でサイト内リンクを書ける。サイト内パス（`/` で始まり `/` で終わる）のみ許可し、存在しない記事・非公開記事へのリンクはビルドエラーになる。「こちら」などのリンクテキストは使わない
+- `featured: true` でトップの注目トピックに表示。`related` で関連記事を明示指定（指定順に表示）。足りない分は共通タグの多い記事から自動で補い、同じカテゴリというだけの記事は選ばない。本文中ですでにリンクしている記事は後回しにする
 - `readingTime` を省略すると本文量から自動算出
 
 ## 初期コンテンツの状況
 
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
-- 公開（49本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`、2026-11-18 に企画候補24本すべてを記事化して公開）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
-- 国会審議中のテーマ（`consumption-tax`・`number-of-diet-members`・`selective-surname`）は、2026-11-16 時点の審議状況を記載。成立・修正があれば本文と `updatedAt` を更新する
+- 公開（58本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
+- 国会審議中のテーマ（`consumption-tax`・`number-of-diet-members`・`selective-surname`）は、2026-11-16 時点の審議状況を記載（`consumption-tax` は 2026-12-05 時点で参議院審議中・未成立と再確認）。成立・修正があれば本文と `updatedAt` を更新する
+
+## カテゴリページ
+
+`content/category-guides.json` にカテゴリ id ごとの解説を書く。`title`・`description` はカテゴリページの `<title>`・meta description になるため、カテゴリごとに固有の内容にする。`issues[].topicIds`・`featured` には記事 id、`related` にはカテゴリ id を入れる（存在しない id はビルドエラー。非公開記事は表示時に除外）。用語の説明など事実に関わる記述は、該当記事で出典を確認できる範囲にとどめる。
 
 ## ディスカッション（メインコンテンツ）の書き方
 

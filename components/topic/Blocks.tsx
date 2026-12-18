@@ -1,6 +1,9 @@
+import Link from "next/link"
+import { Fragment, ReactNode } from "react"
 import { css, mq, Style } from "@/components/ui/Style"
 import { formatDate } from "@/lib/format"
 import { Block, Source } from "@/lib/types"
+import { INLINE_LINK_RE } from "@/lib/inline-links"
 import { sourceRefStyles, SourceRefs } from "./SourceRefs"
 
 const styles = css`
@@ -64,16 +67,49 @@ const styles = css`
     color: var(--c-text-sub);
     line-height: 1.6;
   }
+  .InlineLink {
+    color: var(--c-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .InlineLink:hover {
+    text-decoration-thickness: 2px;
+  }
   ${sourceRefStyles}
 `
 
-/** 段落内の改行（\n）を <br> にする */
+/** [アンカーテキスト](/path/) 記法をサイト内リンクにする */
+export const LinkedText = ({ text }: { text: string }) => {
+  const nodes: ReactNode[] = []
+  let last = 0
+  for (const m of text.matchAll(INLINE_LINK_RE)) {
+    const i = m.index ?? 0
+    if (i > last) nodes.push(text.slice(last, i))
+    nodes.push(
+      <Link key={i} className="InlineLink" href={m[2]}>
+        {m[1]}
+      </Link>
+    )
+    last = i + m[0].length
+  }
+  if (last < text.length) nodes.push(text.slice(last))
+  return (
+    <>
+      {nodes.map((n, i) => (
+        <Fragment key={i}>{n}</Fragment>
+      ))}
+    </>
+  )
+}
+
+/** 段落内の改行（\n）を <br> にし、リンク記法をリンクにする */
 export const MultilineText = ({ text }: { text: string }) => (
   <>
     {text.split("\n").map((line, i) => (
       <span key={i}>
         {i > 0 && <br />}
-        {line}
+        <LinkedText text={line} />
       </span>
     ))}
   </>
@@ -102,7 +138,9 @@ export const Blocks = ({
           return (
             <L key={i} className="Blocks_list">
               {b.items.map((item, j) => (
-                <li key={j}>{item}</li>
+                <li key={j}>
+                  <LinkedText text={item} />
+                </li>
               ))}
             </L>
           )

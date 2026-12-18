@@ -37,6 +37,20 @@ export interface Category {
   color: string
 }
 
+/** カテゴリページの解説（content/category-guides.json） */
+export interface CategoryGuide {
+  /** ページタイトル（<title>・h1） */
+  title: string
+  description: string
+  intro: string[]
+  issues: { title: string; text: string; topicIds: string[] }[]
+  basics: { term: string; text: string }[]
+  /** まず読みたい記事 */
+  featured: string[]
+  /** 関連するカテゴリ */
+  related: string[]
+}
+
 export interface ArticleType {
   id: ArticleTypeId
   /** 大文字の種別コード（WHY など） */
@@ -159,6 +173,8 @@ export interface Section {
 /** 発言の種類。チャット上に小さなラベルとして表示される */
 export const MESSAGE_KINDS = {
   question: "質問",
+  /** 極端な仮定で論点をあぶり出す発言。事実ではないことを示すため専用ラベルで表示する */
+  hypothetical: "もしも",
   rebuttal: "反論",
   agree: "共感",
   fact: "事実確認",
@@ -233,15 +249,32 @@ export interface Editorial {
   notes?: string
 }
 
+/** 記事冒頭の「先に結論」。検索した疑問への短い答え */
+export interface Answer {
+  /** 結論（2〜4文程度） */
+  text: string
+  /** この記事で扱う主な論点（任意） */
+  points?: string[]
+}
+
 export interface Topic {
   id: string
   title: string
+  /**
+   * 検索結果・SNS 共有用のタイトル（<title> と OGP に使う）。
+   * 省略時は title。ページ上の見出しやカードには使わない
+   */
+  seoTitle?: string
   description: string
   lead?: string
+  /** 記事冒頭に表示する結論（任意） */
+  answer?: Answer
   category: string
   type: ArticleTypeId
   publishedAt?: string
   updatedAt?: string
+  /** 記事内の統計・制度・ニュースの情報の基準日（任意） */
+  asOf?: string
   status: TopicStatus
   featured: boolean
   /** 分。省略時は本文量から算出 */
@@ -257,6 +290,8 @@ export interface Topic {
   furtherQuestions: string[]
   sources: Source[]
   related: string[]
+  /** 本文中のリンク記法が参照する記事 id（検証時に算出） */
+  linkedTopicIds?: string[]
   editorial?: Editorial
 }
 

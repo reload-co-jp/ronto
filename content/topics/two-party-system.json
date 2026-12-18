@@ -1,13 +1,14 @@
 {
   "id": "two-party-system",
   "title": "なぜ日本では二大政党制にならない？",
+  "seoTitle": "日本で二大政党制が根付かない理由とは？小選挙区比例代表並立制を解説",
   "description": "衆議院に小選挙区が導入されて30年。それでも日本では二大政党が定着していません。小選挙区比例代表並立制のしくみと、2026年衆院選の結果から考えます。",
   "lead": "「小選挙区制にすれば二大政党になる」と言われて選挙制度が変わってから約30年。実際には政党が増えたり減ったりをくり返しています。制度の設計そのものに、その理由がありそうです。",
   "category": "politics",
   "type": "why",
   "status": "published",
   "publishedAt": "2026-11-18",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-12-12",
   "featured": false,
   "tags": ["政党", "選挙制度", "小選挙区", "比例代表"],
   "participants": [
@@ -30,7 +31,7 @@
         {
           "type": "paragraph",
           "text": "衆議院の定数は465人で、289人を小選挙区から、176人を全国11ブロックの比例代表から選びます。小選挙区と比例代表を別々に集計して組み合わせるこの方式を「小選挙区比例代表並立制」といい、1996年の総選挙から使われています。",
-          "sourceIds": ["s1", "s2"]
+          "sourceIds": ["s1", "s2", "s6"]
         },
         {
           "type": "paragraph",
@@ -102,7 +103,7 @@
       "text": "実は1990年代の政治改革のときも、「小選挙区を入れれば二大政党になって政権交代が起きやすくなる」という期待があったんだ。それで衆議院の選挙制度が大きく変わった。",
       "kind": "fact",
       "expression": "normal",
-      "sourceIds": ["s1"]
+      "sourceIds": ["s6"]
     },
     { "divider": "いまの選挙のしくみ" },
     {
@@ -138,6 +139,19 @@
       "expression": "normal",
       "sourceIds": ["s3"]
     },
+    {
+      "speaker": "otter",
+      "text": "じゃあ極端に、比例代表をなくして全部小選挙区にしたら？ さすがに二大政党になる？",
+      "kind": "hypothetical",
+      "expression": "surprised"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "2026年の総選挙だと、自民党は小選挙区の得票率49.09%で、289区のうち248区を取ってる。全部小選挙区なら、中小の政党が議席を取るのはかなり難しくなるね。ただ、選挙制度だけで政党の数が決まるわけじゃない、という見方もあるから、必ず二大政党になるとは言い切れないんだ。",
+      "kind": "rebuttal",
+      "expression": "thinking",
+      "sourceIds": ["s3"]
+    },
     { "divider": "制度だけで決まる？" },
     {
       "speaker": "hamster",
@@ -167,7 +181,7 @@
     { "divider": "二大政党制はいいもの？" },
     {
       "speaker": "otter",
-      "text": "でもさ、そもそも二大政党制って目指すべきものなの？",
+      "text": "逆に聞くけど、そもそも二大政党制って目指すべきものなの？ 選択肢が2つしかないのって、窮屈じゃない？",
       "kind": "question",
       "expression": "thinking"
     },
@@ -188,6 +202,54 @@
       "speaker": "munchkin",
       "text": "比例の割合が下がれば、小選挙区の影響が相対的に大きくなる、とは言えるね。ただ、実際に政党の数がどう変わるかは、各党の選挙協力しだいでもあるから、断定はできないよ。",
       "kind": "fact",
+      "expression": "thinking"
+    },
+    { "divider": "深掘り：なぜ野党はまとまれない？" },
+    {
+      "speaker": "otter",
+      "text": "小選挙区で勝つには大きな党が有利なのに、なんで野党は一つにまとまらないの？",
+      "kind": "question",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "munchkin",
+      "text": "比例代表があるから、小さな党でも単独で議席を取れるんだ。まとまらなくても生き残れるなら、自分たちの政策を薄めてまで合流する理由は弱くなる。",
+      "expression": "normal",
+      "sourceIds": ["s3"]
+    },
+    {
+      "speaker": "otter",
+      "text": "なんで、合流すると政策が薄まっちゃうの？",
+      "kind": "question",
+      "expression": "normal"
+    },
+    {
+      "speaker": "penguin",
+      "text": "野党どうしでも、安全保障や経済の考え方が大きく違うことがあるからだね。無理にまとまると、何を目指す党なのかが分かりにくくなる。実際、合流したあとに意見の違いで分かれた例もあるんだ。",
+      "kind": "idea",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "hamster",
+      "text": "でも、まとまらないと政権交代は起きにくいよね。与党に緊張感を持ってもらうには、ある程度の大きさは必要だと思う。",
+      "kind": "rebuttal",
+      "expression": "serious"
+    },
+    {
+      "speaker": "penguin",
+      "text": "数を合わせるためだけにまとまっても、政権を取ったあとに意見が割れて混乱するかもしれない。有権者にとっては、それも困るよ。",
+      "kind": "rebuttal",
+      "expression": "normal"
+    },
+    {
+      "speaker": "hamster",
+      "text": "でも、いつまでも選択肢がばらばらだと、結局は同じ政党が勝ち続けることになる。それも民主主義としては不健全じゃないかな。",
+      "kind": "rebuttal",
+      "expression": "thinking"
+    },
+    {
+      "speaker": "otter",
+      "text": "政権交代のためにまとまるか、政策の違いを大事にして多党のまま競うか。ここは意見が分かれたね。",
       "expression": "thinking"
     },
     {
@@ -244,7 +306,8 @@
     "openQuestions": [
       "比例代表の定数削減が政党の数にどう影響するか",
       "日本の有権者は二大政党制と多党制のどちらを望んでいるのか",
-      "選挙協力や政党の合流は、制度の効果をどこまで左右するのか"
+      "選挙協力や政党の合流は、制度の効果をどこまで左右するのか",
+      "野党は政権交代のために一つにまとまるべきか、それぞれの政策を掲げて多党のまま競うべきか（議論でも意見が割れた）"
     ]
   },
   "takeaways": [
@@ -259,10 +322,10 @@
   "sources": [
     {
       "id": "s1",
-      "title": "衆議院議員選挙の仕組み",
-      "url": "https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo02.html",
+      "title": "なるほど！選挙　選挙の種類（衆議院議員総選挙）",
+      "url": "https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo03.html",
       "publisher": "総務省",
-      "accessedAt": "2026-11-18"
+      "accessedAt": "2026-12-05"
     },
     {
       "id": "s2",
@@ -291,16 +354,24 @@
       "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
       "publisher": "衆議院",
       "accessedAt": "2026-11-18"
+    },
+    {
+      "id": "s6",
+      "title": "政治改革後の選挙制度等に係る諸課題への対応について（大泉淳一）",
+      "url": "https://www.soumu.go.jp/main_content/000562329.pdf",
+      "publisher": "総務省",
+      "accessedAt": "2026-12-05"
     }
   ],
   "related": [
     "number-of-diet-members",
     "ldp-regional-strength",
-    "voter-turnout"
+    "voter-turnout",
+    "independent-voters"
   ],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-18",
-    "notes": "2026-11-18公開。得票率・議席は総務省「第51回衆議院議員総選挙・最高裁判所裁判官国民審査結果調」の党派別当選人数・党派別得票数で確認。定数削減法案が成立・修正されたら本文と updatedAt を更新する。"
+    "notes": "2026-11-18公開。得票率・議席は総務省「第51回衆議院議員総選挙・最高裁判所裁判官国民審査結果調」の党派別当選人数・党派別得票数で確認。定数削減法案が成立・修正されたら本文と updatedAt を更新する。 2026-12-05：s1 のURLが「選挙権と被選挙権」のページを指していたため「選挙の種類」のページに差し替え、並立制の導入時期の出典（s6）を追加。 2026-12-12 議論パートに「もしも」の仮定と鋭い質問を追加（もし比例代表をなくして全部小選挙区にしたら）。事実関係は既存の出典の範囲内で、今回あらためて最新状況は確認していない。 2026-12-12 議論に「深掘り」パート（なぜの連鎖・再反論・割れたままの論点）を追加し、openQuestions に割れた論点を追記。"
   }
 }
