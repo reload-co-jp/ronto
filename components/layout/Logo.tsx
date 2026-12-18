@@ -5,8 +5,8 @@ export const Logo = () => (
     className="Logo"
     src="/images/logo.png"
     alt="RonTo"
-    width={2172}
-    height={724}
+    width={600}
+    height={200}
     style={{ height: 36, width: "auto", display: "block" }}
   />
 )

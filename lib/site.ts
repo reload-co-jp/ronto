@@ -12,7 +12,7 @@ export const site = {
     url: "https://reload.co.jp/",
   },
   ogImage: "/og-default.png",
-  logo: { url: "/images/logo.png", width: 2172, height: 724 },
+  logo: { url: "/images/logo.png", width: 600, height: 200 },
   locale: "ja_JP",
   /** Google Analytics 4 の測定 ID */
   gaMeasurementId: "G-DV08TNL5CT",

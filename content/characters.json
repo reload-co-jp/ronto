@@ -24,7 +24,7 @@
     },
     "fallbackIcon": "compass",
     "profileImage": "/images/characters/otter/1.png",
-    "icon": "/images/characters/otter/1.png",
+    "icon": "/images/characters/otter/icon.jpg",
     "expressionImages": {},
     "relationships": [
       {
@@ -69,7 +69,7 @@
     },
     "fallbackIcon": "calculator",
     "profileImage": "/images/characters/munchkin/1.png",
-    "icon": "/images/characters/munchkin/1.png",
+    "icon": "/images/characters/munchkin/icon.jpg",
     "expressionImages": {},
     "relationships": [
       {
@@ -114,7 +114,7 @@
     },
     "fallbackIcon": "map",
     "profileImage": "/images/characters/hamster/1.png",
-    "icon": "/images/characters/hamster/1.png",
+    "icon": "/images/characters/hamster/icon.jpg",
     "expressionImages": {},
     "relationships": [
       {
@@ -159,7 +159,7 @@
     },
     "fallbackIcon": "globe",
     "profileImage": "/images/characters/penguin/1.png",
-    "icon": "/images/characters/penguin/1.png",
+    "icon": "/images/characters/penguin/icon.jpg",
     "expressionImages": {},
     "relationships": [
       {
