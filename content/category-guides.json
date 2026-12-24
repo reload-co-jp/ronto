@@ -10,7 +10,11 @@
       {
         "title": "税金を下げると誰が得をして、財源はどうなるのか",
         "text": "減税は家計にとって分かりやすい支援ですが、税収は社会保障などの財源でもあります。得をする額と、収入に対する負担感のどちらで見るかで評価が変わります。",
-        "topicIds": ["consumption-tax", "national-debt"]
+        "topicIds": [
+          "consumption-tax",
+          "national-debt",
+          "electricity-subsidy-on-off"
+        ]
       },
       {
         "title": "給料はなぜ上がりにくく、最低賃金を上げると何が起きるのか",
@@ -20,7 +24,12 @@
       {
         "title": "円安や金利、市場の過熱は暮らしにどう響くのか",
         "text": "為替や金利、株価の動きは、輸入品の値段やローンの返済、企業業績を通じて家計にも影響します。誰にとって追い風で、誰にとって向かい風かを分けて考えます。",
-        "topicIds": ["weak-yen", "why-boj-raises-rates", "nvidia-ceo-ai-bubble"]
+        "topicIds": [
+          "weak-yen",
+          "why-boj-raises-rates",
+          "nvidia-ceo-ai-bubble",
+          "yen-intervention-limits"
+        ]
       }
     ],
     "basics": [
@@ -59,7 +68,8 @@
           "ldp-regional-strength",
           "two-party-system",
           "number-of-diet-members",
-          "benefits-of-cutting-diet-seats"
+          "benefits-of-cutting-diet-seats",
+          "rejected-bill-passed"
         ]
       },
       {
@@ -205,7 +215,7 @@
       {
         "title": "高齢者の医療費は誰がどれだけ負担すべきか",
         "text": "窓口負担の割合を上げれば現役世代の負担は軽くなりますが、受診控えなどの影響も心配されます。世代間の公平と、所得に応じた負担の考え方が論点です。",
-        "topicIds": ["elderly-medical-costs"]
+        "topicIds": ["elderly-medical-costs", "nursing-care-20-percent"]
       },
       {
         "title": "社会保障の財源をどう確保するのか",

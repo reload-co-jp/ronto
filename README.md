@@ -89,11 +89,16 @@ public/
 
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
-- 公開（60本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
+- 公開（66本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates`・`rejected-bill-passed`・`yen-intervention-limits`・`electricity-subsidy-on-off`・`rice-price-fall-farmers`・`nursing-care-20-percent`・`imperial-house-law-revision` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
 - 国会審議中のテーマ（`selective-surname`）は、2026-11-16 時点の審議状況を記載。成立・修正があれば本文と `updatedAt` を更新する
 - 食料品の消費税減税（`consumption-tax`）は、2026-12-14 に成立・12-18 に公布されたことを反映済み。支援金の政令や財源が決まったら追記する
 - 衆議院の定数削減（`number-of-diet-members`・`two-party-system`・`benefits-of-cutting-diet-seats`）は、2026-12-23 に成立したことを反映済み。施行されたら定数の数値を更新する
 - 日銀の利上げ（`why-boj-raises-rates`・`weak-yen`）は、2026-12-18 の決定（政策金利1.5%程度）時点で記載。次の決定で変更があれば本文と `updatedAt` を更新する
+- 為替介入（`yen-intervention-limits`）は、2026-11-26 までの実績で記載。11月27日以降分は 2026-12-30 に公表予定で、介入があれば本文と `updatedAt` を更新する
+- 電気・ガス料金の補助（`electricity-subsidy-on-off`）は、2027年3月使用分の値引き額が未定。決まったら追記する
+- コメの価格（`rice-price-fall-farmers`）は、2026-12-18 公表分（5キロ2,734円）時点で記載。価格や需給見通しが大きく変わったら更新する
+- 介護の2割負担（`nursing-care-20-percent`）は、2026-12-23 の決定を伝える報道に基づく。厚生労働省の公表資料と 2027年8月の施行に合わせて更新する
+- 皇室典範（`imperial-house-law-revision`）は、2026-10-24 の施行時点で記載。養子縁組や女性皇族の結婚などの動きがあれば更新する
 
 ## カテゴリページ
 
