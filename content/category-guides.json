@@ -18,9 +18,9 @@
         "topicIds": ["stagnant-wages", "minimum-wage"]
       },
       {
-        "title": "円安や市場の過熱は暮らしにどう響くのか",
-        "text": "為替や株価の動きは、輸入品の値段や企業業績を通じて家計にも影響します。誰にとって追い風で、誰にとって向かい風かを分けて考えます。",
-        "topicIds": ["weak-yen", "nvidia-ceo-ai-bubble"]
+        "title": "円安や金利、市場の過熱は暮らしにどう響くのか",
+        "text": "為替や金利、株価の動きは、輸入品の値段やローンの返済、企業業績を通じて家計にも影響します。誰にとって追い風で、誰にとって向かい風かを分けて考えます。",
+        "topicIds": ["weak-yen", "why-boj-raises-rates", "nvidia-ceo-ai-bubble"]
       }
     ],
     "basics": [

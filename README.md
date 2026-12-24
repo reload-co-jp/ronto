@@ -89,9 +89,10 @@ public/
 
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
-- 公開（59本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
+- 公開（60本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
 - 国会審議中のテーマ（`consumption-tax`・`selective-surname`）は、2026-11-16 時点の審議状況を記載（`consumption-tax` は 2026-12-05 時点で参議院審議中・未成立と再確認）。成立・修正があれば本文と `updatedAt` を更新する
 - 衆議院の定数削減（`number-of-diet-members`・`two-party-system`・`benefits-of-cutting-diet-seats`）は、2026-12-23 に成立したことを反映済み。施行されたら定数の数値を更新する
+- 日銀の利上げ（`why-boj-raises-rates`）は、2026-12-18 の決定（政策金利1.5%程度）時点で記載。次の決定で変更があれば本文と `updatedAt` を更新する
 
 ## カテゴリページ
 
