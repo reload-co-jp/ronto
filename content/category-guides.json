@@ -175,7 +175,11 @@
       {
         "title": "教育費の負担と少子化対策はどう結びつくのか",
         "text": "無償化は家計を助ける一方で、財源や対象の線引きが論点になります。少子化対策の効果をどう測るかも議論が分かれます。",
-        "topicIds": ["free-education", "birthrate-policy"]
+        "topicIds": [
+          "free-education",
+          "birthrate-policy",
+          "school-lunch-free-remaining-cost"
+        ]
       },
       {
         "title": "男女別の学校や入試の枠は必要か",
@@ -215,12 +219,21 @@
       {
         "title": "高齢者の医療費は誰がどれだけ負担すべきか",
         "text": "窓口負担の割合を上げれば現役世代の負担は軽くなりますが、受診控えなどの影響も心配されます。世代間の公平と、所得に応じた負担の考え方が論点です。",
-        "topicIds": ["elderly-medical-costs", "nursing-care-20-percent"]
+        "topicIds": [
+          "elderly-medical-costs",
+          "nursing-care-20-percent",
+          "high-cost-medical-care-cap",
+          "otc-similar-drug-extra-charge"
+        ]
       },
       {
         "title": "社会保障の財源をどう確保するのか",
         "text": "社会保障の費用には消費税などの税収も充てられています。減税や国の借金の議論は、社会保障の財源の問題と切り離せません。",
-        "topicIds": ["consumption-tax", "national-debt"]
+        "topicIds": [
+          "consumption-tax",
+          "national-debt",
+          "child-support-levy-single-tax"
+        ]
       },
       {
         "title": "外国人は社会保障の負担を増やすのか",
@@ -443,7 +456,7 @@
       {
         "title": "外国人の受け入れを広げるべきか",
         "text": "人手不足を補う必要性と、社会の受け入れ体制や負担をめぐる懸念の両面から議論されています。",
-        "topicIds": ["immigration"]
+        "topicIds": ["immigration", "employment-for-skill-development"]
       },
       {
         "title": "外国人と社会保障・生活保護の関係",
