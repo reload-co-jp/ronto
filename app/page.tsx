@@ -35,8 +35,8 @@ const styles = css`
     position: relative;
     overflow: hidden;
     padding: 40px 0 48px;
-    border-bottom: 2px solid var(--c-ink);
-    background: linear-gradient(180deg, #fff3dc 0%, var(--c-bg) 100%);
+    border-bottom: 1px solid var(--c-ink);
+    background: linear-gradient(180deg, var(--c-bg-deep) 0%, var(--c-bg) 100%);
   }
   .Hero_grid {
     display: grid;
@@ -59,8 +59,8 @@ const styles = css`
     font-weight: 700;
     color: var(--c-ink);
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 3px 14px;
   }
   .Hero_title {
@@ -68,7 +68,7 @@ const styles = css`
     line-height: 1.5;
     margin-top: 18px;
     letter-spacing: 0.04em;
-    font-weight: 900;
+    font-weight: 700;
   }
   .Hero_line {
     display: inline-block;
@@ -99,20 +99,20 @@ const styles = css`
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     padding: 11px 22px;
-    font-weight: 900;
+    font-weight: 700;
     text-decoration: none;
     font-size: 0.95rem;
-    border: 2px solid var(--c-ink);
-    box-shadow: 3px 3px 0 var(--c-ink);
+    border: 1px solid var(--c-ink);
+    box-shadow: var(--shadow);
     transition:
       transform 0.12s ease,
       box-shadow 0.12s ease;
   }
   .Button:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .Button--primary {
     background: var(--c-accent);
@@ -140,23 +140,22 @@ const styles = css`
     z-index: 1;
     display: block;
     text-decoration: none;
-    background: #fdf3e1;
-    border: 2px solid var(--c-ink);
-    border-radius: 26px;
-    box-shadow: 7px 7px 0 var(--c-ink);
+    background: var(--c-bg-deep);
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-raised);
     overflow: hidden;
-    transform: rotate(1.2deg);
     transition: transform 0.15s ease;
   }
   .HeroChat:hover {
-    transform: rotate(0deg) translateY(-2px);
+    transform: translateY(-2px);
   }
   .HeroChat_head {
     background: var(--c-ink);
     color: #fff;
     padding: 12px 16px;
     font-size: 0.9rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.5;
   }
   .HeroChat_head small {
@@ -182,20 +181,20 @@ const styles = css`
   }
   .HeroChat_bubble {
     background: var(--bubble-bg);
-    border: 2px solid var(--c-ink);
-    border-radius: 6px 16px 16px 16px;
+    border: 1px solid var(--c-ink);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: 7px 12px;
     font-size: 0.84rem;
     line-height: 1.7;
     max-width: 80%;
   }
   .HeroChat_msg--right .HeroChat_bubble {
-    border-radius: 16px 6px 16px 16px;
+    border-radius: var(--radius) 0 var(--radius) var(--radius);
   }
   .HeroChat_name {
     display: block;
     font-size: 0.68rem;
-    font-weight: 900;
+    font-weight: 700;
   }
   .HeroChat_text {
     display: -webkit-box;
@@ -206,10 +205,10 @@ const styles = css`
   .HeroChat_more {
     text-align: center;
     font-size: 0.85rem;
-    font-weight: 900;
+    font-weight: 700;
     color: var(--c-accent);
     padding: 10px;
-    border-top: 2px dashed #e3d3b8;
+    border-top: 1px dashed #e3d3b8;
   }
   .Featured {
     display: grid;
@@ -242,15 +241,15 @@ const styles = css`
     background: color-mix(in srgb, var(--cat-color) 16%, #fff);
     border-radius: var(--radius);
     padding: 18px;
-    border: 2px solid var(--c-ink);
-    box-shadow: 3px 3px 0 var(--c-ink);
+    border: 1px solid var(--c-ink);
+    box-shadow: var(--shadow);
     transition: transform 0.12s ease;
   }
   .Categories_link:hover {
-    transform: translate(-1px, -2px) rotate(-0.6deg);
+    transform: translate(-1px, -2px);
   }
   .Categories_name {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 1.05rem;
   }
   .Categories_desc {
@@ -265,8 +264,8 @@ const styles = css`
     font-weight: 700;
     margin-top: 10px;
     background: var(--c-surface);
-    border: 1.5px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 1px 10px;
   }
   .Types {
@@ -285,7 +284,7 @@ const styles = css`
     align-items: center;
     height: 100%;
     text-decoration: none;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     background: var(--c-surface);
     border-radius: var(--radius);
     padding: 14px 16px;
@@ -306,7 +305,7 @@ const styles = css`
   }
   .Types_label {
     font-size: 1.1rem;
-    font-weight: 900;
+    font-weight: 700;
     display: block;
   }
   .Types_desc {
@@ -316,9 +315,9 @@ const styles = css`
   }
   .HowTo {
     background: var(--c-yellow);
-    border: 2px solid var(--c-ink);
-    box-shadow: 6px 6px 0 var(--c-ink);
-    border-radius: 28px;
+    border: 1px solid var(--c-ink);
+    box-shadow: var(--shadow-raised);
+    border-radius: var(--radius-sm);
     padding: 28px 22px;
     display: grid;
     gap: 18px;
@@ -333,7 +332,7 @@ const styles = css`
   .HowTo_title {
     font-size: 1.4rem;
     line-height: 1.5;
-    font-weight: 900;
+    font-weight: 700;
   }
   .HowTo_list {
     list-style: none;
@@ -343,17 +342,17 @@ const styles = css`
   }
   .HowTo_list li {
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
-    border-radius: 16px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 12px 16px;
   }
   .HowTo_list strong {
     display: block;
-    font-weight: 900;
+    font-weight: 700;
   }
   .Empty {
     background: var(--c-surface);
-    border: 2px dashed var(--c-border);
+    border: 1px dashed var(--c-border);
     border-radius: var(--radius);
     padding: 32px;
     text-align: center;

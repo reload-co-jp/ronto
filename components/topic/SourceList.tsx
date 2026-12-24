@@ -15,7 +15,7 @@ const styles = css`
   }
   .SourceList li:target {
     background: var(--c-accent-soft);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
   }
   .SourceList_title {
     font-weight: 600;

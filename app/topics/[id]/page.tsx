@@ -79,7 +79,7 @@ const styles = css`
     font-size: 1.7rem;
     line-height: 1.45;
     letter-spacing: 0.03em;
-    font-weight: 900;
+    font-weight: 700;
   }
   ${mq.tablet} {
     .Article_title {
@@ -108,7 +108,7 @@ const styles = css`
   .Toc {
     margin: 28px 0 8px;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius);
     padding: 16px 20px;
   }
@@ -147,7 +147,7 @@ const styles = css`
   }
   .Article_num {
     font-size: 0.8rem;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--c-accent);
     letter-spacing: 0.08em;
     font-family: ui-monospace, monospace;
@@ -171,7 +171,7 @@ const styles = css`
   .Cast_summary::after {
     content: "＋";
     color: var(--c-accent);
-    font-weight: 800;
+    font-weight: 700;
   }
   .Cast[open] .Cast_summary::after {
     content: "−";
@@ -179,16 +179,16 @@ const styles = css`
   .Answer {
     margin-top: 20px;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius);
-    box-shadow: 3px 3px 0 var(--c-ink);
+    box-shadow: var(--shadow);
     padding: 18px 20px 20px;
     display: grid;
     gap: 10px;
   }
   .Answer_title {
     font-size: 0.85rem;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--c-accent);
   }
@@ -236,17 +236,17 @@ const styles = css`
     gap: 8px;
     background: var(--c-accent);
     color: #fff;
-    font-weight: 900;
+    font-weight: 700;
     font-size: 0.95rem;
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     padding: 10px 22px;
-    border: 2px solid var(--c-ink);
-    box-shadow: 3px 3px 0 var(--c-ink);
+    border: 1px solid var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .Article_cta:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .Toc {
     cursor: default;

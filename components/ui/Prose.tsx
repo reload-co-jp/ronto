@@ -13,7 +13,7 @@ const styles = css`
     line-height: 1.5;
     margin-top: 28px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--c-border);
+    border-bottom: 1px solid var(--c-border);
     scroll-margin-top: 80px;
   }
   .Prose h3 {
@@ -35,7 +35,7 @@ const styles = css`
   }
   .Prose .Prose_box {
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     padding: 18px 20px;
   }

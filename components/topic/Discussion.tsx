@@ -19,10 +19,10 @@ import { sourceRefStyles, SourceRefs } from "./SourceRefs"
 
 const styles = css`
   .Chat {
-    background: #fdf3e1;
-    border-radius: 26px;
-    border: 2px solid var(--c-ink);
-    box-shadow: 6px 6px 0 var(--c-ink);
+    background: var(--c-bg-deep);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--c-ink);
+    box-shadow: var(--shadow-raised);
     overflow: hidden;
   }
   .Chat_header {
@@ -47,7 +47,7 @@ const styles = css`
     margin-left: 0;
   }
   .Chat_title {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 0.95rem;
     line-height: 1.4;
   }
@@ -60,11 +60,10 @@ const styles = css`
     position: relative;
     margin: 22px 14px 6px;
     background: #fffdf7;
-    border: 2px solid var(--c-ink);
-    border-radius: 6px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 18px 18px 16px;
-    transform: rotate(-0.8deg);
-    box-shadow: 3px 3px 0 rgba(43, 42, 51, 0.15);
+    box-shadow: var(--shadow);
   }
   .Scene::before {
     content: "";
@@ -74,18 +73,17 @@ const styles = css`
     width: 88px;
     height: 22px;
     margin-left: -44px;
-    background: rgba(255, 201, 74, 0.85);
-    transform: rotate(2deg);
+    background: rgba(201, 164, 76, 0.7);
     border-radius: 2px;
   }
   .Scene_label {
     font-size: 0.7rem;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.16em;
     color: var(--c-accent);
   }
   .Scene_where {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 1.05rem;
     line-height: 1.5;
     margin-top: 2px;
@@ -98,7 +96,7 @@ const styles = css`
     font-size: 0.75rem;
     font-weight: 700;
     background: var(--c-yellow-soft);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     padding: 1px 10px;
     margin-left: 4px;
     vertical-align: 2px;
@@ -155,7 +153,7 @@ const styles = css`
     gap: 6px;
     margin: 0 6px 4px;
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 700;
   }
   .Msg--right .Msg_meta {
     flex-direction: row-reverse;
@@ -167,7 +165,7 @@ const styles = css`
   }
   .Msg_avatarLink:hover .Avatar {
     transform: translateY(-1px);
-    box-shadow: 2px 2px 0 var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .Msg_name {
     color: inherit;
@@ -185,27 +183,27 @@ const styles = css`
     font-size: 0.62rem;
     font-weight: 700;
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--c-ink);
     color: #fff;
   }
   .Msg_kind--hypothetical {
     background: var(--c-yellow);
     color: var(--c-ink);
-    border: 1.5px dashed var(--c-ink);
+    border: 1px dashed var(--c-ink);
   }
   .Msg_bubble {
     position: relative;
     background: var(--bubble-bg);
     color: var(--c-text);
-    border: 2px solid var(--c-ink);
-    border-radius: 6px 20px 20px 20px;
+    border: 1px solid var(--c-ink);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: 9px 14px;
     line-height: 1.85;
     font-size: 0.95rem;
   }
   .Msg--right .Msg_bubble {
-    border-radius: 20px 6px 20px 20px;
+    border-radius: var(--radius) 0 var(--radius) var(--radius);
   }
   .Msg_bubble p + p {
     margin-top: 0.6em;
@@ -222,14 +220,13 @@ const styles = css`
     align-items: baseline;
     background: var(--c-yellow);
     color: var(--c-ink);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     font-size: 0.82rem;
-    font-weight: 900;
+    font-weight: 700;
     padding: 4px 14px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     line-height: 1.4;
     text-align: center;
-    transform: rotate(-1deg);
   }
   .Chat_divider small {
     font-size: 0.62rem;
@@ -244,7 +241,7 @@ const styles = css`
   }
   .Chat_narration span {
     display: inline-block;
-    border-bottom: 1.5px dashed #c9bda8;
+    border-bottom: 1px dashed #c9bda8;
     padding-bottom: 2px;
   }
   .Chat_end {

@@ -1,29 +1,33 @@
 /* グローバルなリセットとデザイントークンのみを置く。コンポーネントのスタイルは各コンポーネント内 (CSS-in-JS) で管理する。 */
 :root {
-  --c-bg: #fff7ea;
+  --c-bg: #f8f5ee;
+  --c-bg-deep: #f1ece0;
   --c-surface: #ffffff;
-  --c-surface-alt: #ffefd6;
+  --c-surface-alt: #eee7d8;
   --c-text: #2b2a33;
   --c-text-sub: #6b6570;
-  --c-border: #eadcc4;
+  --c-border: #d8cfbd;
   --c-ink: #2b2a33;
   --c-navy: #2f3b63;
   --c-navy-soft: #e6eafb;
-  --c-accent: #ff6a3d;
-  --c-accent-soft: #ffe8de;
-  --c-yellow: #ffc94a;
-  --c-yellow-soft: #fff1c7;
+  --c-accent: #a63d2a;
+  --c-accent-soft: #f4e4dd;
+  --c-yellow: #d8b968;
+  --c-yellow-soft: #f5ecd2;
   --c-mint: #4cc3a0;
   --c-sky: #6ab8f2;
   --c-pink: #ff8fb1;
-  --c-focus: #ff6a3d;
+  --c-focus: #a63d2a;
   --font-sans:
-    "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans",
-    "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif;
-  --font-serif: var(--font-sans);
-  --radius: 22px;
-  --radius-sm: 14px;
-  --shadow: 4px 4px 0 var(--c-ink);
+    "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic",
+    "Meiryo", system-ui, sans-serif;
+  --font-serif:
+    "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP",
+    serif;
+  --radius: 4px;
+  --radius-sm: 2px;
+  --shadow: 0 1px 3px rgba(43, 42, 51, 0.1);
+  --shadow-raised: 0 6px 18px rgba(43, 42, 51, 0.12);
   --shadow-soft:
     0 2px 0 rgba(43, 42, 51, 0.06), 0 10px 24px rgba(43, 42, 51, 0.08);
   --container: 1120px;
@@ -56,15 +60,17 @@ body {
   line-height: 1.85;
   letter-spacing: 0.03em;
   font-weight: 500;
-  background-image: radial-gradient(
-    rgba(43, 42, 51, 0.045) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
 }
 
 img,
@@ -89,7 +95,7 @@ button {
 :focus-visible {
   outline: 3px solid var(--c-focus);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .sr-only {

@@ -26,7 +26,7 @@ const styles = css`
     display: grid;
     grid-template-rows: auto 1fr;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
@@ -34,11 +34,11 @@ const styles = css`
   }
   .CharacterCard:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--c-ink);
+    box-shadow: var(--shadow-raised);
   }
   .CharacterCard_visual {
     background: var(--ch-bg);
-    border-bottom: 2px solid var(--c-ink);
+    border-bottom: 1px solid var(--c-ink);
     display: grid;
     place-items: center;
     padding: 12px 12px 0;
@@ -65,7 +65,7 @@ const styles = css`
   }
   .CharacterCard_name {
     font-size: 1.3rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.3;
   }
   .CharacterCard_link {
@@ -94,8 +94,8 @@ const styles = css`
   .CharacterCard_keyword {
     font-size: 0.72rem;
     font-weight: 700;
-    border: 1.5px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 1px 9px;
     background: var(--ch-bg);
   }
@@ -103,7 +103,7 @@ const styles = css`
     margin-top: auto;
     padding-top: 4px;
     font-size: 0.82rem;
-    font-weight: 900;
+    font-weight: 700;
     color: var(--ch-main);
   }
 `

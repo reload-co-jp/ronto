@@ -61,7 +61,7 @@ const styles = css`
   }
   .CategoryGuide_issue {
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     padding: 18px 20px;
     display: grid;

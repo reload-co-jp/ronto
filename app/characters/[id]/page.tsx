@@ -64,7 +64,7 @@ const styles = css`
     gap: 20px;
     align-items: center;
     background: var(--ch-bg);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: 20px;
@@ -85,13 +85,13 @@ const styles = css`
   }
   .Profile_species {
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--ch-main);
   }
   .Profile_name {
     font-size: 2rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.3;
     margin-top: 2px;
   }
@@ -101,7 +101,7 @@ const styles = css`
     }
   }
   .Profile_tagline {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 1.05rem;
     line-height: 1.6;
     margin-top: 8px;
@@ -117,7 +117,7 @@ const styles = css`
   }
   .Profile_h2 {
     font-size: 1.25rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.5;
     margin-bottom: 14px;
     padding-left: 12px;
@@ -125,7 +125,7 @@ const styles = css`
   }
   .Profile_box {
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     padding: 16px 18px;
     line-height: 1.85;
@@ -136,7 +136,7 @@ const styles = css`
     gap: 8px 12px;
   }
   .Profile_dl dt {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 0.85rem;
     color: var(--c-text-sub);
   }
@@ -152,8 +152,8 @@ const styles = css`
   .Profile_tag {
     font-size: 0.82rem;
     font-weight: 700;
-    border: 1.5px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 2px 12px;
     background: var(--ch-bg);
   }
@@ -170,7 +170,7 @@ const styles = css`
     }
   }
   .Profile_colTitle {
-    font-weight: 900;
+    font-weight: 700;
     font-size: 0.9rem;
     margin-bottom: 8px;
   }
@@ -181,11 +181,11 @@ const styles = css`
   .Profile_quote {
     position: relative;
     background: var(--ch-bubble);
-    border: 2px solid var(--c-ink);
-    border-radius: 6px 22px 22px 22px;
+    border: 1px solid var(--c-ink);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: 14px 20px;
     font-size: 1.1rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.7;
     display: flex;
     gap: 14px;
@@ -195,7 +195,7 @@ const styles = css`
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     background: var(--ch-bg);
     flex: none;
   }
@@ -213,7 +213,7 @@ const styles = css`
   }
   .Profile_face {
     background: var(--ch-bg);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     text-align: center;
     font-size: 0.72rem;
@@ -236,7 +236,7 @@ const styles = css`
     gap: 12px;
     align-items: start;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
   }
@@ -244,18 +244,18 @@ const styles = css`
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .Profile_relName {
-    font-weight: 900;
+    font-weight: 700;
   }
   .Profile_relLabel {
     display: inline-block;
     margin-left: 8px;
     font-size: 0.7rem;
     font-weight: 700;
-    border: 1.5px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 0 8px;
     vertical-align: 2px;
   }
@@ -266,7 +266,7 @@ const styles = css`
   }
   .Profile_empty {
     background: var(--c-surface);
-    border: 2px dashed var(--c-border);
+    border: 1px dashed var(--c-border);
     border-radius: var(--radius-sm);
     padding: 24px;
     color: var(--c-text-sub);
@@ -287,8 +287,8 @@ const styles = css`
     text-decoration: none;
     font-weight: 700;
     font-size: 0.85rem;
-    border: 2px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 2px 14px 2px 4px;
     background: var(--c-surface);
   }

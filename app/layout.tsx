@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#fff7ea",
+  themeColor: "#f8f5ee",
   width: "device-width",
   initialScale: 1,
 }
@@ -41,7 +41,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
       />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@700&display=swap"
       />
       {/* Google AdSense（本番ビルドのみ） */}
       {!showDrafts && (

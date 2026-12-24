@@ -34,10 +34,10 @@ const styles = css`
     scrollbar-width: thin;
   }
   .Explorer_chip {
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     background: var(--c-surface);
     color: var(--c-text);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     padding: 6px 14px;
     font-size: 0.85rem;
     cursor: pointer;
@@ -49,7 +49,7 @@ const styles = css`
   .Explorer_chip[aria-pressed="true"] {
     background: var(--c-yellow);
     color: var(--c-ink);
-    font-weight: 900;
+    font-weight: 700;
   }
   .Explorer_count {
     font-size: 0.85rem;
@@ -67,10 +67,10 @@ const styles = css`
     display: block;
     margin: 32px auto 0;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     color: var(--c-ink);
-    box-shadow: 3px 3px 0 var(--c-ink);
-    border-radius: 999px;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius-sm);
     padding: 10px 32px;
     font-weight: 700;
     cursor: pointer;

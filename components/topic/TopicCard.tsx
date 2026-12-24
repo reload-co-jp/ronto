@@ -15,7 +15,7 @@ const styles = css`
     background: var(--c-surface);
     border-radius: var(--radius);
     padding: 12px 12px 18px;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     box-shadow: var(--shadow);
     transition:
       transform 0.15s ease,
@@ -23,8 +23,8 @@ const styles = css`
     height: 100%;
   }
   .TopicCard:hover {
-    transform: translate(-2px, -2px) rotate(-0.3deg);
-    box-shadow: 6px 6px 0 var(--c-ink);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-raised);
   }
   .TopicCard:focus-within {
     outline: 3px solid var(--c-focus);
@@ -40,7 +40,7 @@ const styles = css`
   .TopicCard_title {
     font-size: 1.1rem;
     line-height: 1.55;
-    font-weight: 900;
+    font-weight: 700;
   }
   .TopicCard_link {
     text-decoration: none;
@@ -100,8 +100,8 @@ const styles = css`
   }
   .TopicCard_bubble {
     background: var(--c-yellow-soft);
-    border: 1.5px solid var(--c-ink);
-    border-radius: 4px 16px 16px 16px;
+    border: 1px solid var(--c-ink);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
     padding: 8px 12px;
   }
   .TopicCard_bubbleText {

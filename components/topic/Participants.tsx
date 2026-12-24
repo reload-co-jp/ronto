@@ -65,7 +65,7 @@ const styles = css`
     gap: 12px;
     align-items: start;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius-sm);
     padding: 14px;
   }
@@ -74,7 +74,7 @@ const styles = css`
     display: grid;
     place-items: center;
     flex: none;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     background: var(--c-surface);
     overflow: hidden;
   }
@@ -99,7 +99,7 @@ const styles = css`
     color: var(--c-accent);
   }
   .Participants_name {
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.4;
     font-size: 1.05rem;
   }
@@ -107,8 +107,8 @@ const styles = css`
     display: inline-block;
     font-size: 0.7rem;
     font-weight: 700;
-    border: 1.5px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 1px 8px;
     margin-left: 6px;
     vertical-align: 2px;
@@ -135,7 +135,7 @@ const styles = css`
   .Participants_tag {
     font-size: 0.7rem;
     background: var(--c-surface-alt);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     padding: 2px 8px;
     color: var(--c-text-sub);
   }
@@ -146,7 +146,7 @@ const styles = css`
     font-size: 0.8rem;
     color: var(--c-text-sub);
     background: var(--c-surface);
-    border: 2px dashed var(--c-border);
+    border: 1px dashed var(--c-border);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
     margin-top: 16px;

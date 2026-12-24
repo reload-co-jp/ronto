@@ -16,10 +16,10 @@ const styles = css`
     font-weight: 700;
     line-height: 1;
     padding: 5px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     letter-spacing: 0.03em;
     white-space: nowrap;
-    border: 1.5px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .Badge--category {
     color: var(--c-ink);

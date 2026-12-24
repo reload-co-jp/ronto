@@ -20,19 +20,18 @@ const styles = css`
     color: var(--c-ink);
     background: var(--c-yellow);
     font-size: 0.75rem;
-    font-weight: 900;
+    font-weight: 700;
     letter-spacing: 0.12em;
     padding: 2px 12px;
-    border-radius: 999px;
-    border: 2px solid var(--c-ink);
-    transform: rotate(-2deg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--c-ink);
   }
   .PageHeader_title {
     font-size: 1.8rem;
     line-height: 1.4;
     margin-top: 12px;
     letter-spacing: 0.04em;
-    font-weight: 900;
+    font-weight: 700;
   }
   .PageHeader_lead {
     color: var(--c-text-sub);
@@ -57,7 +56,7 @@ const styles = css`
   .SectionHeading_title {
     font-size: 1.45rem;
     line-height: 1.4;
-    font-weight: 900;
+    font-weight: 700;
     display: inline;
     background: linear-gradient(
       transparent 62%,
@@ -72,7 +71,7 @@ const styles = css`
     font-size: 0.7rem;
     letter-spacing: 0.16em;
     color: var(--c-accent);
-    font-weight: 900;
+    font-weight: 700;
     margin-bottom: 2px;
   }
   .SectionHeading_more {
@@ -81,15 +80,15 @@ const styles = css`
     font-weight: 700;
     white-space: nowrap;
     text-decoration: none;
-    border: 2px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 4px 14px;
     background: var(--c-surface);
-    box-shadow: 2px 2px 0 var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .SectionHeading_more:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--c-ink);
+    box-shadow: var(--shadow);
   }
   .Section {
     padding: 40px 0;

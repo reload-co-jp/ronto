@@ -11,8 +11,8 @@ const styles = css`
     color: #e9e4dc;
     padding: 48px 0 32px;
     font-size: 0.875rem;
-    border-top: 2px solid var(--c-ink);
-    border-radius: 32px 32px 0 0;
+    border-top: 1px solid var(--c-ink);
+    border-radius: 0;
   }
   .SiteFooter_inner {
     max-width: var(--container);

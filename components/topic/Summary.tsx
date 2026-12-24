@@ -19,7 +19,7 @@ const styles = css`
     background: var(--c-surface);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .Points li::before {
     content: counter(point);
@@ -28,8 +28,8 @@ const styles = css`
     border-radius: 50%;
     background: var(--c-yellow);
     color: var(--c-ink);
-    border: 2px solid var(--c-ink);
-    font-weight: 900;
+    border: 1px solid var(--c-ink);
+    font-weight: 700;
     font-size: 0.85rem;
     display: grid;
     place-items: center;
@@ -49,11 +49,11 @@ const styles = css`
   }
   .ProsCons_col--for {
     background: #e3f6ee;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .ProsCons_col--against {
     background: #ffe8de;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .ProsCons_title {
     font-weight: 700;
@@ -102,7 +102,7 @@ const styles = css`
     background: var(--c-surface);
     border-radius: var(--radius-sm);
     padding: 18px;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
   }
   .Learned_title {
     font-weight: 700;
@@ -139,7 +139,7 @@ const styles = css`
     position: absolute;
     left: 16px;
     top: 13px;
-    font-weight: 800;
+    font-weight: 700;
     color: var(--c-accent);
   }
   ${sourceRefStyles}

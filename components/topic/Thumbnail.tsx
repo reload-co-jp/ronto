@@ -8,7 +8,7 @@ const styles = css`
     overflow: hidden;
     border-radius: var(--radius-sm);
     background: var(--c-surface-alt);
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     container-type: inline-size;
   }
   .Thumbnail_img {
@@ -19,7 +19,7 @@ const styles = css`
   .Thumbnail_fallback {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--thumb-color) 26%, #fff7ea);
+    background: color-mix(in srgb, var(--thumb-color) 26%, var(--c-bg));
   }
   .Thumbnail_fallback svg {
     position: absolute;
@@ -31,7 +31,7 @@ const styles = css`
     position: absolute;
     left: 6%;
     bottom: 11%;
-    font-weight: 900;
+    font-weight: 700;
     color: var(--c-ink);
     font-size: clamp(1.1rem, 6cqw, 2.6rem);
     line-height: 1.1;
@@ -43,8 +43,8 @@ const styles = css`
     font-size: 0.4em;
     letter-spacing: 0.2em;
     background: var(--c-surface);
-    border: 2px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     padding: 0.15em 0.7em;
     margin-bottom: 0.4em;
   }
@@ -90,12 +90,12 @@ export const Thumbnail = ({
             cx="300"
             cy="160"
             r="9"
-            fill="#ffc94a"
+            fill="#c9a44c"
             stroke="#2b2a33"
             strokeWidth="2"
           />
           <g stroke="#2b2a33" strokeWidth="2.5">
-            <rect x="166" y="54" width="96" height="50" rx="22" fill="#fff" />
+            <rect x="166" y="54" width="96" height="50" rx="4" fill="#fff" />
             <path
               d="M184 103 l-6 16 l20 -16z"
               fill="#fff"
@@ -106,7 +106,7 @@ export const Thumbnail = ({
               y="96"
               width="88"
               height="46"
-              rx="22"
+              rx="4"
               fill={category.color}
             />
             <path

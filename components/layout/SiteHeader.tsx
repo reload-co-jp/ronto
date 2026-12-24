@@ -12,9 +12,9 @@ export const mainNav = [
 
 const styles = css`
   .SiteHeader {
-    background: rgba(255, 247, 234, 0.95);
+    background: rgba(248, 245, 238, 0.96);
     backdrop-filter: saturate(1.4) blur(8px);
-    border-bottom: 2px solid var(--c-ink);
+    border-bottom: 1px solid var(--c-ink);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -61,8 +61,8 @@ const styles = css`
     font-weight: 700;
     text-decoration: none;
     color: var(--c-ink);
-    border: 2px solid var(--c-ink);
-    border-radius: 999px;
+    border: 1px solid var(--c-ink);
+    border-radius: var(--radius-sm);
     background: var(--c-surface);
   }
   .SiteHeader_link:hover {

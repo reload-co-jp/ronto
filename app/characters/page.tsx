@@ -23,11 +23,11 @@ const styles = css`
   }
   .CharactersPage_group {
     margin: 0 0 32px;
-    border: 2px solid var(--c-ink);
+    border: 1px solid var(--c-ink);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
-    background: #fff3dc;
+    background: var(--c-bg-deep);
   }
   .CharactersPage_groupImages {
     display: grid;
@@ -39,7 +39,7 @@ const styles = css`
     height: auto;
   }
   .CharactersPage_group figcaption {
-    border-top: 2px solid var(--c-ink);
+    border-top: 1px solid var(--c-ink);
     background: var(--c-surface);
     padding: 10px 16px;
     font-size: 0.82rem;
