@@ -445,7 +445,6 @@ export const validateTopic = (
     updatedAt,
     ...(asOf ? { asOf } : {}),
     status,
-    featured: raw.featured === true,
     readingTime: readingTime as number | undefined,
     thumbnail,
     tags: isStrArr(raw.tags) ? raw.tags : [],

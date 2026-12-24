@@ -276,7 +276,6 @@ export interface Topic {
   /** 記事内の統計・制度・ニュースの情報の基準日（任意） */
   asOf?: string
   status: TopicStatus
-  featured: boolean
   /** 分。省略時は本文量から算出 */
   readingTime?: number
   thumbnail?: string

@@ -98,9 +98,6 @@ export const getVisibleTopics = (): Topic[] =>
 export const getTopic = (id: string) =>
   getVisibleTopics().find((t) => t.id === id)
 
-export const getFeaturedTopics = () =>
-  getVisibleTopics().filter((t) => t.featured)
-
 export const getTopicsByCategory = (categoryId: string) =>
   getVisibleTopics().filter((t) => t.category === categoryId)
 

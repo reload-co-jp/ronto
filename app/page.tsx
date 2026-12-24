@@ -12,7 +12,6 @@ import { css, mq, Style } from "@/components/ui/Style"
 import {
   articleTypes,
   categories,
-  getFeaturedTopics,
   getTopicsByCategory,
   getVisibleTopics,
   toCardData,
@@ -415,12 +414,10 @@ const HeroChat = ({ topic }: { topic: Topic }) => {
 
 const HomePage = () => {
   const all = getVisibleTopics()
-  const featuredTopics = getFeaturedTopics()
-  const featured = (featuredTopics.length > 0 ? featuredTopics : all)
-    .slice(0, 3)
-    .map(toCardData)
-  const latest = all.slice(0, 6).map(toCardData)
-  const heroTopic = (featuredTopics[0] ?? all[0]) as Topic | undefined
+  // all は公開日の新しい順。新着には注目トピックに続く記事を出し、重複させない
+  const featured = all.slice(0, 3).map(toCardData)
+  const latest = all.slice(3, 9).map(toCardData)
+  const heroTopic = all[0] as Topic | undefined
 
   return (
     <>
