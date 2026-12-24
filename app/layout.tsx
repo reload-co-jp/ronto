@@ -20,7 +20,12 @@ export const metadata: Metadata = {
   },
   applicationName: site.name,
   publisher: site.publisher.name,
-  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon.svg", type: "image/svg+xml" }] },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
 }
 
 export const viewport: Viewport = {
