@@ -44,6 +44,3 @@ lib-cov
 out/
 
 next-env.d.ts
-
-# 動画生成
-video/.venv/

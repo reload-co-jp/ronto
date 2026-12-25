@@ -9,8 +9,10 @@ import process from "node:process"
 import { pathToFileURL } from "node:url"
 import { parseArgs } from "node:util"
 import { getLines, validateScript } from "./validate.mjs"
+import { SAMPLE_RATE, makeVoiceTrack } from "./voice.mjs"
 
 const FPS = 30
+const VOICE_FILE = "voice.f32"
 const HERE = import.meta.dirname
 const ROOT = path.join(HERE, "..")
 const require = createRequire(import.meta.url)
@@ -76,17 +78,7 @@ const makeVoice = async () => {
     duration: line.duration,
     wav: wavs?.[i],
   }))
-  fs.writeFileSync(path.join(out, "plan.json"), JSON.stringify(plan))
-  const venv = path.join(
-    HERE,
-    ".venv",
-    process.platform === "win32" ? "Scripts/python.exe" : "bin/python"
-  )
-  await run(fs.existsSync(venv) ? venv : "python3", [
-    path.join(HERE, "voice.py"),
-    out,
-  ])
-  return readJson(out, "timings.json")
+  return makeVoiceTrack(plan, path.join(out, VOICE_FILE), log)
 }
 
 const makePage = (durations) => {
@@ -107,9 +99,7 @@ const makePage = (durations) => {
     sources: topic.sources,
     characters: readJson(ROOT, "content/characters.json"),
     asOf: `${y}年${m}月${d}日`,
-    credit: options.voicevox
-      ? used.map((s) => voices[s].credit).join("、")
-      : 'HTS Voice "Mei" © 名古屋工業大学（CC BY 3.0、音程・速度を加工）',
+    credit: used.map((s) => voices[s].credit).join("、"),
     assets: pathToFileURL(path.join(ROOT, "public")).href,
   }
   const html = fs
@@ -191,8 +181,8 @@ const main = async () => {
     await run("ffmpeg", [
       ..."-y -loglevel error -f concat -i".split(" "),
       list,
-      "-i",
-      path.join(out, "voice.wav"),
+      ...`-f f32le -ar ${SAMPLE_RATE} -ac 1 -i`.split(" "),
+      path.join(out, VOICE_FILE),
       ..."-c:v copy -af loudnorm=I=-16:TP=-1.5 -ar 48000".split(" "),
       ..."-c:a aac -b:a 160k -movflags +faststart".split(" "),
       file,

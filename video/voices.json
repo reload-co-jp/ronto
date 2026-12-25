@@ -1,24 +1,20 @@
 {
   "otter": {
-    "halfTone": 3,
     "speed": 1.12,
     "voicevox": "ずんだもん（ノーマル）",
     "credit": "VOICEVOX:ずんだもん"
   },
   "munchkin": {
-    "halfTone": -1,
     "speed": 1.08,
     "voicevox": "四国めたん（ノーマル）",
     "credit": "VOICEVOX:四国めたん"
   },
   "hamster": {
-    "halfTone": 5.5,
     "speed": 1.12,
     "voicevox": "九州そら（ノーマル）",
     "credit": "VOICEVOX:九州そら"
   },
   "penguin": {
-    "halfTone": -5,
     "speed": 1.05,
     "voicevox": "玄野武宏（ノーマル）",
     "credit": "VOICEVOX:玄野武宏(CV:ガロ)"
