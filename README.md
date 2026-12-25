@@ -24,6 +24,7 @@ https://rnt.reload.co.jp ／ 運営：株式会社リロード
 | `pnpm lint`                    | ESLint                                             |
 | `pnpm typecheck`               | 型チェック                                         |
 | `pnpm format` / `format:check` | Prettier                                           |
+| `pnpm video <記事ID>`          | ショート動画の生成（準備は `video/README.md`）     |
 
 ## ディレクトリ構成
 
@@ -55,6 +56,7 @@ lib/
   content.ts             読み込み・公開制御・関連記事・読了時間・カテゴリ解説
   inline-links.ts        本文内リンク記法 [テキスト](/path/) の解析
   seo.ts site.ts         メタデータ・サイト設定
+video/                   ショート動画の台本と生成スクリプト（手順は video/README.md）
 public/
   images/topics/         アイキャッチ画像（{id}.webp）
   og-default.png         デフォルトOGP画像
