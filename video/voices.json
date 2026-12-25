@@ -1,0 +1,22 @@
+{
+  "otter": {
+    "speed": 1.12,
+    "voicevox": "ずんだもん（ノーマル）",
+    "credit": "VOICEVOX:ずんだもん"
+  },
+  "munchkin": {
+    "speed": 1.08,
+    "voicevox": "四国めたん（ノーマル）",
+    "credit": "VOICEVOX:四国めたん"
+  },
+  "hamster": {
+    "speed": 1.12,
+    "voicevox": "九州そら（ノーマル）",
+    "credit": "VOICEVOX:九州そら"
+  },
+  "penguin": {
+    "speed": 1.05,
+    "voicevox": "玄野武宏（ノーマル）",
+    "credit": "VOICEVOX:玄野武宏(CV:ガロ)"
+  }
+}

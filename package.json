@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "format:check": "prettier --check .",
-    "preview": "RONTO_PREVIEW=1 next build"
+    "preview": "RONTO_PREVIEW=1 next build",
+    "video": "node video/build.mjs"
   },
   "keywords": [],
   "author": "",
