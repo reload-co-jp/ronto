@@ -89,7 +89,7 @@ public/
 
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
-- 公開（73本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates`・`rejected-bill-passed`・`yen-intervention-limits`・`electricity-subsidy-on-off`・`rice-price-fall-farmers`・`nursing-care-20-percent`・`imperial-house-law-revision`・`otc-similar-drug-extra-charge`・`high-cost-medical-care-cap`・`school-lunch-free-remaining-cost`・`bicycle-blue-ticket`・`employment-for-skill-development`・`child-support-levy-single-tax`・`foreign-crime-statistics` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
+- 公開（74本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates`・`rejected-bill-passed`・`yen-intervention-limits`・`electricity-subsidy-on-off`・`rice-price-fall-farmers`・`nursing-care-20-percent`・`imperial-house-law-revision`・`otc-similar-drug-extra-charge`・`high-cost-medical-care-cap`・`school-lunch-free-remaining-cost`・`bicycle-blue-ticket`・`employment-for-skill-development`・`child-support-levy-single-tax`・`foreign-crime-statistics`、2026-12-25 に `civilian-control-necessity` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
 - 国会審議中のテーマ（`selective-surname`）は、2026-11-16 時点の審議状況を記載。成立・修正があれば本文と `updatedAt` を更新する
 - 食料品の消費税減税（`consumption-tax`）は、2026-12-14 に成立・12-18 に公布されたことを反映済み。支援金の政令や財源が決まったら追記する
 - 衆議院の定数削減（`number-of-diet-members`・`two-party-system`・`benefits-of-cutting-diet-seats`）は、2026-12-23 に成立したことを反映済み。施行されたら定数の数値を更新する
@@ -106,6 +106,7 @@ public/
 - 育成就労（`employment-for-skill-development`）は、2027-04-01 の開始前の内容で記載。受け入れ見込み数（`immigration` にも記載）は 2026-12-15 の閣議決定時点。分野別運用方針の変更や制度の開始に合わせて更新する
 - 子ども・子育て支援金（`child-support-levy-single-tax`）は、2026年度の支援金率で記載。2027年度の率が決まったら更新する
 - 外国人の犯罪（`foreign-crime-statistics`）は、2025年の確定値で記載。2026年の確定値（2027年春の公表見込み）が出たら更新する
+- 文民統制（`civilian-control-necessity`）は、特別防衛監察の初期報告案を伝える報道（2026-12-25 の公表前）に基づく。公表された報告の内容に合わせて更新する
 
 ## カテゴリページ
 
