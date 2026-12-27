@@ -229,6 +229,11 @@ const styles = css`
   .Cast_body {
     padding: 4px 0 12px;
   }
+  .Article_ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
   .Article_cta {
     display: inline-flex;
     align-self: flex-start;
@@ -243,6 +248,10 @@ const styles = css`
     padding: 10px 22px;
     border: 1px solid var(--c-ink);
     box-shadow: var(--shadow);
+  }
+  .Article_cta--video {
+    background: var(--c-surface);
+    color: var(--c-navy);
   }
   .Article_cta:hover {
     transform: translate(-1px, -1px);
@@ -437,10 +446,24 @@ const TopicPage = async ({ params }: Props) => {
               </>
             )}
           </p>
-          {topic.discussion.length > 0 && (
-            <a className="Article_cta" href="#discussion">
-              💬 雑談を読む ↓
-            </a>
+          {(topic.discussion.length > 0 || topic.youtubeId) && (
+            <div className="Article_ctas">
+              {topic.discussion.length > 0 && (
+                <a className="Article_cta" href="#discussion">
+                  💬 雑談を読む ↓
+                </a>
+              )}
+              {topic.youtubeId && (
+                <a
+                  className="Article_cta Article_cta--video"
+                  href={`https://www.youtube.com/shorts/${topic.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ▶ 1分動画で見る（YouTube）
+                </a>
+              )}
+            </div>
           )}
         </header>
         {topic.answer && (

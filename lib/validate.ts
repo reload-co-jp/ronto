@@ -179,6 +179,9 @@ export const validateTopic = (
   const thumbnail = str("thumbnail", false)
   if (thumbnail && !thumbnail.startsWith("/"))
     p.push("thumbnail は / から始まるパス")
+  const youtubeId = str("youtubeId", false)
+  if (youtubeId !== undefined && !/^[\w-]{11}$/.test(youtubeId))
+    p.push("youtubeId は YouTube の動画 ID（11文字。URL ではない）")
 
   const readingTime = raw.readingTime
   if (
@@ -447,6 +450,7 @@ export const validateTopic = (
     status,
     readingTime: readingTime as number | undefined,
     thumbnail,
+    youtubeId,
     tags: isStrArr(raw.tags) ? raw.tags : [],
     participants,
     scene,

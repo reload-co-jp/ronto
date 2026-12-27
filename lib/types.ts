@@ -279,6 +279,8 @@ export interface Topic {
   /** 分。省略時は本文量から算出 */
   readingTime?: number
   thumbnail?: string
+  /** 記事のショート動画の YouTube 動画 ID（任意） */
+  youtubeId?: string
   tags: string[]
   participants: Participant[]
   scene?: Scene
