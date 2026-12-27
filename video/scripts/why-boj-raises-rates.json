@@ -1,0 +1,177 @@
+{
+  "topicId": "why-boj-raises-rates",
+  "headline": "物価高なのに、なぜ金利を上げるの？",
+  "opening": {
+    "speaker": "otter",
+    "duration": 3,
+    "kicker": "12月18日 日銀が利上げ",
+    "title": ["物価高で", "苦しいのに、", "*なぜ金利まで*", "上げるの？"],
+    "speech": "物価高で苦しいのに、なぜ金利まで上げるの？"
+  },
+  "scenes": [
+    {
+      "speaker": "otter",
+      "kind": "question",
+      "duration": 4.6,
+      "text": "ぶっちゃけ、\n弱ってる人に\n追い打ちかけてない？",
+      "speech": "ぶっちゃけ、弱ってる人に、追い打ちかけてない？",
+      "panel": [
+        [{ "box": "食費 ↑" }, { "box": "電気代 ↑" }],
+        [{ "box": "さらに 住宅ローン金利も ↑", "color": "red" }]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "fact",
+      "duration": 6.2,
+      "text": "日銀の理屈は逆。\n物価がこれ以上\n勢いづかないように上げる",
+      "speech": "日銀の理屈は逆。物価がこれ以上、勢いづかないように上げる。",
+      "sourceIds": ["s1"],
+      "panel": [
+        [{ "caption": "政策金利（2026年12月18日決定）" }],
+        [
+          { "big": "1.25%", "color": "navy", "size": 120 },
+          { "arrow": true },
+          { "big": "1.5%", "color": "red" }
+        ],
+        [{ "caption": "いずれも「程度」" }]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "question",
+      "duration": 3.4,
+      "text": "そもそも、金利と\nケーキの値段って\n関係ある？",
+      "speech": "そもそも、金利とケーキの値段って、関係ある？",
+      "panel": [
+        [
+          { "big": "金利", "color": "navy" },
+          { "big": "？", "color": "red" },
+          { "big": "値段", "color": "navy" }
+        ]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "fact",
+      "duration": 6.6,
+      "text": "値段を直接下げるんじゃなく\n経済の熱を少し冷ます\nイメージだね",
+      "speech": "値段を直接下げるんじゃなく、経済の熱を、少し冷ますイメージだね。",
+      "sourceIds": ["s6"],
+      "panel": [
+        [
+          { "box": "金利が\n上がる" },
+          { "arrow": true },
+          { "box": "お金を\n借りにくい" }
+        ],
+        [
+          { "arrow": true },
+          { "box": "買い物・投資\nが控えめ" },
+          { "arrow": true },
+          { "box": "値上げ\nしにくい", "color": "red" }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "hypothetical",
+      "duration": 5,
+      "text": "もしも明日から\n金利をゼロに戻したら？\nみんなハッピーじゃない？",
+      "speech": "もしも明日から、金利をゼロに戻したら？みんなハッピーじゃない？",
+      "panel": [
+        [{ "caption": "極端な仮定" }],
+        [{ "big": "金利 0%", "color": "red" }]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "rebuttal",
+      "duration": 6.6,
+      "text": "ローンが軽くなっても、\nレジで払う分が\n増えるかもしれない",
+      "speech": "ローンが軽くなっても、レジで払う分が、増えるかもしれない。",
+      "sourceIds": ["s2", "s3"],
+      "panel": [
+        [
+          { "box": "金利が低い" },
+          { "arrow": true },
+          { "box": "円が売られ\nやすい" }
+        ],
+        [
+          { "arrow": true },
+          { "box": "円安" },
+          { "arrow": true },
+          { "box": "輸入品の\n値上がり", "color": "red" }
+        ]
+      ]
+    },
+    {
+      "speaker": "hamster",
+      "kind": "fact",
+      "duration": 7.4,
+      "text": "暮らしへの響き方は\n人によって正反対なんだ",
+      "speech": "響き方は人によって正反対。利息は、ローンが月6250円、預金は、ねん797円増える。",
+      "sourceIds": ["s8"],
+      "panel": [
+        [
+          {
+            "card": "変動ローン 残高3,000万円\n金利 +0.25ポイント",
+            "prefix": "利息 月",
+            "value": "+6,250円",
+            "color": "red"
+          },
+          {
+            "card": "普通預金 100万円\n金利 +0.1ポイント",
+            "prefix": "利息 年",
+            "value": "+797円",
+            "color": "navy"
+          }
+        ],
+        [{ "caption": "単純計算。預金は税引き後", "size": 32 }]
+      ]
+    },
+    {
+      "speaker": "penguin",
+      "kind": "fact",
+      "duration": 6,
+      "text": "実は、決めた9人のうち\n2人は反対。影響をもう少し\n見極めよう、という意見だよ",
+      "speech": "実は、決めた9人のうち、2人は反対。影響をもう少し見極めよう、という意見だよ。",
+      "sourceIds": ["s1"],
+      "panel": [
+        [
+          { "dots": 7, "color": "navy" },
+          { "dots": 2, "color": "red" }
+        ],
+        [
+          { "big": "賛成 7", "color": "navy", "size": 90 },
+          { "big": "反対 2", "color": "red", "size": 90 }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "summary",
+      "duration": 6,
+      "text": "早めに上げるか、待つか。\nここは意見が\n割れたままだね",
+      "speech": "早めに上げるか、待つか。ここは意見が、割れたままだね。",
+      "panel": [
+        [
+          {
+            "box": "早めに\n少しずつ上げて\n将来の痛みを\n小さくする",
+            "color": "navy"
+          },
+          { "arrow": "or" },
+          {
+            "box": "いま苦しい人\nへの影響を\n見極めるまで\n待つ",
+            "color": "red"
+          }
+        ]
+      ]
+    }
+  ],
+  "closing": {
+    "speaker": "otter",
+    "duration": 4.5,
+    "title": ["あなたは", "どう思う？"],
+    "speech": "あなたは、どう思う？くわしくは、記事で。"
+  }
+}

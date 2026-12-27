@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>RonTo ショート動画</title>
+    <style>
+      /*__FONTS__*/
+    </style>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f8f5ee;
+        color: #2b2a33;
+        font-family: "Zen Latin", "Zen Japanese";
+        font-weight: 700;
+        position: relative;
+      }
+      .abs {
+        position: absolute;
+      }
+      #bar {
+        left: 0;
+        top: 0;
+        height: 14px;
+        background: #a63d2a;
+      }
+      #head {
+        left: 70px;
+        right: 70px;
+        top: 190px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #2f3b63;
+        text-align: center;
+        border-bottom: 4px solid #d8cfbd;
+        padding-bottom: 24px;
+      }
+      #stage {
+        inset: 0;
+      }
+      .panel {
+        left: 70px;
+        width: 940px;
+        top: 320px;
+        height: 440px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+      }
+      .cap {
+        font-size: 40px;
+        color: #6b6570;
+        text-align: center;
+      }
+      .big {
+        font-size: 150px;
+        font-weight: 900;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+      .src {
+        left: 70px;
+        right: 70px;
+        top: 765px;
+        font-size: 27px;
+        color: #6b6570;
+        text-align: center;
+      }
+      .bub {
+        left: 70px;
+        width: 940px;
+        top: 830px;
+        height: 312px;
+        border-radius: 36px;
+        border: 6px solid;
+        padding: 36px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 54px;
+        font-weight: 900;
+        line-height: 1.45;
+        white-space: pre;
+      }
+      .tail {
+        width: 46px;
+        height: 46px;
+        transform: rotate(45deg);
+        bottom: -26px;
+        border: 6px solid;
+        border-left: 0;
+        border-top: 0;
+        background: inherit;
+      }
+      .chr {
+        width: 400px;
+        height: 400px;
+        top: 1185px;
+      }
+      .chr img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 10px solid;
+      }
+      .name {
+        top: 1475px;
+        font-size: 36px;
+        font-weight: 900;
+        color: #fff;
+        padding: 8px 26px;
+        border-radius: 12px;
+      }
+      .tag {
+        top: -36px;
+        left: 40px;
+        background: #d8b968;
+        color: #2b2a33;
+        font-size: 36px;
+        font-weight: 900;
+        padding: 6px 26px;
+        border-radius: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        justify-content: center;
+      }
+      .box {
+        background: #fff;
+        border: 4px solid #d8cfbd;
+        border-radius: 20px;
+        padding: 22px 26px;
+        text-align: center;
+        font-size: 42px;
+        font-weight: 900;
+        line-height: 1.35;
+      }
+      .ar {
+        font-size: 56px;
+        color: #a63d2a;
+        font-weight: 900;
+      }
+      .dot {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+      }
+      .r {
+        color: #a63d2a;
+      }
+      .n {
+        color: #2f3b63;
+      }
+      .red {
+        color: #a63d2a;
+      }
+      .navy {
+        color: #2f3b63;
+      }
+      .open {
+        inset: 0;
+        background: #2f3b63;
+        color: #fff;
+      }
+      .close {
+        inset: 0;
+        background: #f8f5ee;
+      }
+      .mid {
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-weight: 900;
+      }
+      .face {
+        border-radius: 50%;
+        border: 10px solid;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" class="abs"></div>
+    <div id="head" class="abs"></div>
+    <div id="bar" class="abs"></div>
+    <script>
+      const DATA = __DATA__
+      const { script, characters, sources, asOf, credit, durations, assets } =
+        DATA
+      const esc = (s) =>
+        String(s)
+          .replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";")
+          .replace(/\n/g, "<br>")
+      const byId = Object.fromEntries(characters.map((c) => [c.id, c]))
+      const face = (id, style) =>
+        `<img class="face" src="${assets}${byId[id].profileImage}" style="border-color:${byId[id].color.main};${style}">`
+      const size = (n) => (n ? `font-size:${Number(n)}px` : "")
+
+      // パネルの部品。色は red / navy、改行は \n
+      const item = (o) => {
+        const c = o.color || ""
+        if (o.arrow)
+          return `<div class="ar p">${o.arrow === true ? "→" : esc(o.arrow)}</div>`
+        if (o.box) return `<div class="box p ${c}">${esc(o.box)}</div>`
+        if (o.big)
+          return `<div class="big p ${c}" style="${size(o.size)}">${esc(o.big)}</div>`
+        if (o.caption)
+          return `<div class="cap p" style="${size(o.size)}">${esc(o.caption)}</div>`
+        if (o.dots)
+          return `<div class="dot p" style="background:${c === "red" ? "#a63d2a" : "#2f3b63"}"></div>`.repeat(
+            o.dots
+          )
+        if (o.card)
+          return `<div class="box p" style="width:450px"><span style="font-size:32px">${esc(o.card)}</span><br><span class="${c}" style="font-size:34px">${esc(o.prefix || "")}</span><span class="${c}" style="font-size:60px;white-space:nowrap">${esc(o.value)}</span></div>`
+        throw new Error("不明なパネル部品: " + JSON.stringify(o))
+      }
+      const row = (items) =>
+        `<div class="row" style="${items.some((o) => o.dots) ? "gap:16px" : ""}">${items.map(item).join("")}</div>`
+
+      const openingHtml = (o) => `<div class="abs open">
+<div class="abs mid p" style="top:330px;font-size:46px;color:#d8b968">${esc(o.kicker)}</div>
+<div class="abs mid p" style="top:440px;font-size:112px;line-height:1.35">${o.title.map((l) => (/^\*.*\*$/.test(l) ? `<span style="color:#ffb59e">${esc(l.slice(1, -1))}</span>` : esc(l))).join("<br>")}</div>
+<div class="abs p" style="top:1160px;left:340px">${face(o.speaker, "width:400px")}</div></div>`
+
+      const closingHtml = (o) => `<div class="abs close">
+<div class="abs mid p" style="top:380px;font-size:104px;line-height:1.4">${o.title.map(esc).join("<br>")}</div>
+<div class="abs mid p" style="top:740px"><div class="row">${characters.map((c) => face(c.id, "width:205px;border-width:6px")).join("")}</div></div>
+<div class="abs mid p" style="top:1010px"><img src="${assets}/images/logo.png" style="width:520px;mix-blend-mode:multiply"></div>
+<div class="abs mid p" style="top:1210px;font-size:46px;color:#2f3b63">くわしい議論と出典は記事で<br>rnt.reload.co.jp</div>
+<div class="abs mid p" style="top:1390px;font-size:30px;font-weight:700;color:#6b6570;line-height:1.6">AIを使って作成した会話です<br>${esc(asOf)}時点の情報<br><span style="display:block;font-size:24px;padding:0 90px">音声：${esc(credit)}</span></div></div>`
+
+      const sceneHtml = (s) => {
+        const { name, color } = byId[s.speaker]
+        const side = s.speaker === "otter" ? "left" : "right" // 聞き役は左、答える側は右
+        const cite = [
+          ...new Set(
+            (s.sourceIds || []).map(
+              (id) => sources.find((x) => x.id === id).publisher
+            )
+          ),
+        ].join("、")
+        return `<div class="abs panel">${s.panel.map(row).join("")}</div>
+${cite ? `<div class="abs src">出典：${esc(cite)}</div>` : ""}
+<div class="abs bub" style="background:${color.bubble};border-color:${color.main}">${s.kind === "hypothetical" ? '<div class="abs tag">もしも</div>' : ""}<div>${esc(s.text)}</div><div class="abs tail" style="border-color:${color.main};${side}:240px"></div></div>
+<div class="abs chr" style="${side}:120px">${face(s.speaker, "")}</div>
+<div class="abs name" style="background:${color.main};${side}:490px">${esc(name)}</div>`
+      }
+
+      const shots = [
+        { full: true, html: openingHtml(script.opening) },
+        ...script.scenes.map((s) => ({ html: sceneHtml(s) })),
+        { full: true, html: closingHtml(script.closing) },
+      ]
+      let total = 0
+      shots.forEach((s, i) => {
+        s.start = total
+        s.duration = durations[i]
+        total += durations[i]
+      })
+      const $ = (id) => document.getElementById(id)
+      $("head").textContent = script.headline
+
+      const clamp = (x) => Math.max(0, Math.min(1, x))
+      const back = (x) => {
+        const v = clamp(x) - 1
+        return 1 + 2.2 * v ** 3 + 1.2 * v ** 2
+      }
+      let current = -1
+
+      // 時刻 t（秒）の画面を描く。同じ t なら必ず同じ絵になる
+      const render = async (t) => {
+        const i = shots.findLastIndex((s) => t >= s.start)
+        const s = shots[i],
+          u = t - s.start,
+          stage = $("stage")
+        if (i !== current) {
+          current = i
+          stage.innerHTML = s.html
+          $("head").style.display = s.full ? "none" : ""
+        }
+        if (!s.full) {
+          const bub = stage.querySelector(".bub")
+          bub.style.transform = `scale(${0.85 + 0.15 * back(u / 0.3)})`
+          bub.style.opacity = Math.min(1, u / 0.15)
+          const amp = Math.max(0, 1 - u / 1.8)
+          stage.querySelector(".chr").style.transform =
+            `translateY(${-Math.abs(Math.sin(u * 8)) * 26 * amp - Math.sin(u * 2) * 4}px) rotate(${Math.sin(u * 4) * 2 * amp}deg)`
+        }
+        const parts = stage.querySelectorAll(".p")
+        parts.forEach((e, j) => {
+          // 冒頭だけは1コマ目から文字を見せる（サムネイル対策）
+          const v =
+            i === 0
+              ? u / 0.25 + 1 - j * 0.5
+              : (u - 0.25 - j * Math.min(0.45, 2.2 / parts.length)) / 0.3
+          e.style.opacity = clamp(v)
+          e.style.transform = `translateY(${(1 - back(v)) * 40}px)`
+        })
+        $("bar").style.width = (t / total) * 1080 + "px"
+        await Promise.all([...document.images].map((img) => img.decode()))
+      }
+
+      const ready = () => Promise.all([...document.fonts].map((f) => f.load()))
+
+      // 各場面の最終コマで、枠からはみ出した要素を探す
+      const findOverflow = async () => {
+        const found = []
+        for (const [n, s] of shots.entries()) {
+          await render(s.start + s.duration - 0.05)
+          for (const e of document.querySelectorAll(
+            "#stage .p, #stage .bub > div:not(.abs)"
+          )) {
+            const r = e.getBoundingClientRect()
+            const margin = e.classList.contains("mid") ? 0 : 20
+            const inPanel = e.closest(".panel"),
+              bub = e.closest(".bub")
+            const out =
+              r.left < margin ||
+              r.right > 1080 - margin ||
+              e.scrollWidth > e.clientWidth + 2 ||
+              (inPanel && (r.top < 290 || r.bottom > 768)) ||
+              (bub && (r.height > 290 || r.width > 900))
+            if (out) found.push(`画面${n + 1}: ${e.textContent.trim()}`)
+          }
+        }
+        current = -1
+        return found
+      }
+    </script>
+  </body>
+</html>

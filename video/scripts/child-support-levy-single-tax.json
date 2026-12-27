@@ -1,0 +1,153 @@
+{
+  "topicId": "child-support-levy-single-tax",
+  "headline": "なぜ「独身税」と呼ばれるの？",
+  "opening": {
+    "speaker": "otter",
+    "duration": 3.2,
+    "kicker": "給与明細に増えた、見慣れない項目",
+    "title": [
+      "払うのは",
+      "独身だけじゃない",
+      "*なぜ「独身税」*",
+      "と呼ばれるの？"
+    ],
+    "speech": "独身だけじゃないのに、なぜ独身税と呼ばれるの？"
+  },
+  "scenes": [
+    {
+      "speaker": "otter",
+      "kind": "question",
+      "duration": 3.6,
+      "text": "給与明細に\n知らない項目がある！\nこれが噂の独身税？",
+      "speech": "給与明細に知らない項目がある！これが噂の独身税？",
+      "panel": [
+        [{ "caption": "給与明細" }],
+        [{ "box": "健康保険料" }, { "box": "厚生年金" }],
+        [{ "box": "子ども・子育て支援金", "color": "red" }]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "fact",
+      "duration": 6.6,
+      "text": "独身かどうかは関係ない。\n健康保険などに\n入っている人が払うんだ",
+      "speech": "独身かどうかは関係ない。結婚していても、子どもがいても、健康保険などに入っている人が払うんだ。",
+      "sourceIds": ["s1", "s2"],
+      "panel": [
+        [{ "caption": "正式名は「子ども・子育て支援金」" }],
+        [{ "box": "独身" }, { "box": "既婚" }, { "box": "子育て中" }],
+        [{ "big": "加入者が払う", "color": "navy", "size": 100 }]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "question",
+      "duration": 5,
+      "text": "でも、もらえるのは\n子どもがいる家だけ。\n独身の人は払い損じゃない？",
+      "speech": "でも、もらえるのは子どもがいる家だけ。ぶっちゃけ、独身の人は払い損じゃない？",
+      "panel": [
+        [
+          { "box": "払う\n子どものいない人も", "color": "red" },
+          { "arrow": true },
+          { "box": "もらう\n子育て世帯", "color": "navy" }
+        ]
+      ]
+    },
+    {
+      "speaker": "hamster",
+      "kind": "fact",
+      "duration": 5.6,
+      "text": "直接の給付だけを見れば、\nそう感じるのも\n無理はないよ",
+      "speech": "そう感じるのも無理はないよ。年収400万円なら、つき384円、1年で約4600円。",
+      "sourceIds": ["s2"],
+      "panel": [
+        [
+          {
+            "card": "年収400万円の会社員など\n本人の負担（2026年度）",
+            "prefix": "月 ",
+            "value": "384円",
+            "color": "red"
+          }
+        ],
+        [{ "caption": "1年で約4,600円（384円×12か月で計算）", "size": 32 }]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "hypothetical",
+      "duration": 4.6,
+      "text": "もしも、本当に\n独身の人だけから\n集めたら？",
+      "speech": "じゃあもしも、本当に独身の人だけから集めたら？",
+      "panel": [
+        [{ "caption": "極端な仮定" }],
+        [{ "big": "ほんものの独身税", "color": "red", "size": 100 }]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "rebuttal",
+      "duration": 7.4,
+      "text": "1人あたりの負担は\n何倍にもなる。結婚のための\n貯金まで減らしかねないよ",
+      "speech": "1人あたりの負担は何倍にもなる。結婚や子育てのための貯金まで、減らしかねないよ。",
+      "sourceIds": ["s3"],
+      "panel": [
+        [{ "caption": "2028年度に集める見込み額" }],
+        [{ "big": "9,000億円", "color": "red", "size": 130 }],
+        [{ "caption": "会社員などの分。会社の負担も含む", "size": 32 }]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "idea",
+      "duration": 6,
+      "text": "私は税金でやるべきだと思う。\n子育て支援は、保険の\n考え方からはみ出しているよ",
+      "speech": "私は、税金でやるべきだと思う。子育て支援は、保険の考え方からはみ出しているよ。",
+      "panel": [
+        [{ "caption": "意見① 税金で集める" }],
+        [
+          {
+            "box": "保険は、病気など\n自分にも起きうる\nリスクに備えるもの",
+            "color": "navy"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "penguin",
+      "kind": "idea",
+      "duration": 6.6,
+      "text": "でも、子どもが減れば\n医療保険の支え手も減る。\n全員の利益とも言えるよ",
+      "speech": "でも、子どもが減れば、医療保険の支え手も減る。支え手を育てるのは、全員の利益だという考え方もできるよ。",
+      "panel": [
+        [{ "caption": "意見② 保険の仕組みで集める" }],
+        [
+          { "box": "子どもが\n減る" },
+          { "arrow": true },
+          { "box": "支え手が\n減る" },
+          { "arrow": true },
+          { "box": "制度が\n続かない", "color": "red" }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "summary",
+      "duration": 5.6,
+      "text": "税金で広く集めるか、\n保険で支えるか。ここは\n意見が割れたままだね",
+      "speech": "税金で広く集めるか、保険の仕組みで支えるか。ここは、意見が割れたままだね。",
+      "panel": [
+        [
+          { "box": "税金で\n広く集める", "color": "navy" },
+          { "arrow": "or" },
+          { "box": "保険の\n仕組みで\n支える", "color": "red" }
+        ]
+      ]
+    }
+  ],
+  "closing": {
+    "speaker": "otter",
+    "duration": 4.2,
+    "title": ["あなたは", "どう思う？"],
+    "speech": "あなたは、どう思う？くわしくは、記事で。"
+  }
+}

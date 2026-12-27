@@ -16,6 +16,7 @@
   "status": "draft",
   "featured": false,
   "thumbnail": "/images/topics/topic-id.webp",
+  "youtubeId": "xxxxxxxxxxx",
   "tags": ["タグ1", "タグ2"],
   "participants": [
     {
