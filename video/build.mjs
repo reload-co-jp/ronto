@@ -146,8 +146,21 @@ const renderPart = async (browser, url, from, to, file) => {
   if (code !== 0) throw new Error(`ffmpeg が失敗しました（${code}）`)
 }
 
+// 音声合成のあとで止まらないよう、最初に確認する
+const checkDependencies = () => {
+  try {
+    require.resolve("playwright")
+    require.resolve("@fontsource/zen-kaku-gothic-new/package.json")
+  } catch {
+    fail(
+      "動画用のパッケージがありません。video フォルダで次を実行してください（pnpm ではなく npm）:\n  npm install --no-package-lock"
+    )
+  }
+}
+
 const main = async () => {
   if (options.lines) return writeVoicevoxLines()
+  checkDependencies()
 
   const durations = options.check
     ? lines.map((l) => l.duration)

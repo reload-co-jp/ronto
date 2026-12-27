@@ -12,6 +12,8 @@ npm install --no-package-lock
 npx playwright install chromium   # Chromium が未導入の場合
 ```
 
+ルートの `pnpm install` では動画用のパッケージは入りません。`video` フォルダで `npm` を使ってください。
+
 ## 使い方
 
 リポジトリのルートで実行します。動画を作るときは、先に VOICEVOX を起動しておきます（`--check` と `--lines` では不要）。
