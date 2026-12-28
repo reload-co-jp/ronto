@@ -1,0 +1,240 @@
+{
+  "topicId": "electricity-subsidy-on-off",
+  "headline": "電気代の補助は、なぜ出たり消えたり？",
+  "opening": {
+    "speaker": "otter",
+    "duration": 3.4,
+    "kicker": "12月使用分から、また再開",
+    "title": ["電気代の補助", "*なぜ*", "*出たり消えたり*", "するの？"],
+    "speech": "電気代の補助は、なぜ出たり消えたりするの？"
+  },
+  "scenes": [
+    {
+      "speaker": "hamster",
+      "kind": "fact",
+      "duration": 6.6,
+      "text": "12月の使用分から再開。\n1月と2月は\n1kWhあたり4.5円引きだよ",
+      "speech": "12月の使用分から、また始まったんだ。1月と2月は、1キロワットアワーあたり4.5円引きだよ。",
+      "sourceIds": ["s1", "s3"],
+      "panel": [
+        [
+          {
+            "caption": "2027年1・2月使用分の電気代"
+          }
+        ],
+        [
+          {
+            "big": "4.5円引き",
+            "color": "navy",
+            "size": 130
+          }
+        ],
+        [
+          {
+            "caption": "1kWhあたり（家庭向け）"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "question",
+      "duration": 5.4,
+      "text": "ぶっちゃけ、税金でしょ？\n右のポケットから左の\nポケットに移しただけじゃない？",
+      "speech": "ぶっちゃけ、税金でしょ？右のポケットから、左のポケットに移しただけじゃない？",
+      "panel": [
+        [
+          {
+            "box": "僕らの税金",
+            "color": "red"
+          },
+          {
+            "arrow": true
+          },
+          {
+            "box": "電気代の\n値引き",
+            "color": "navy"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "fact",
+      "duration": 5.4,
+      "text": "いいところに気づいたね。\n予算は合計で\n約5.6兆円なんだ",
+      "speech": "いいところに気づいたね。電気とガスの補助の予算は、合計で約5.6兆円なんだ。",
+      "sourceIds": ["s6"],
+      "panel": [
+        [
+          {
+            "caption": "電気・ガス補助の予算の累計"
+          }
+        ],
+        [
+          {
+            "big": "約5.6兆円",
+            "color": "red"
+          }
+        ],
+        [
+          {
+            "caption": "予算の額。使われた額ではない",
+            "size": 32
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "hypothetical",
+      "duration": 4.2,
+      "text": "もしも、電気代を\n全員タダにしたら？\n冬もぬくぬくだよ！",
+      "speech": "もしも、電気代を全員タダにしたら？冬もぬくぬくだよ！",
+      "panel": [
+        [
+          {
+            "caption": "極端な仮定"
+          }
+        ],
+        [
+          {
+            "big": "電気代 0円",
+            "color": "red"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "rebuttal",
+      "duration": 7,
+      "text": "一部の値引きで5兆円超。\nタダなら、桁違いの\nお金が必要になるよ",
+      "speech": "一部の値引きだけで、5兆円を超えているんだ。タダにするなら、桁違いのお金が必要になるよ。",
+      "sourceIds": ["s6"],
+      "panel": [
+        [
+          {
+            "box": "一部を値引き\n5兆円超"
+          },
+          {
+            "arrow": true
+          },
+          {
+            "box": "全部タダ\n桁違いのお金",
+            "color": "red"
+          }
+        ],
+        [
+          {
+            "caption": "発電の燃料代は消えない"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "penguin",
+      "kind": "fact",
+      "duration": 6.4,
+      "text": "しかも、使う量が\n多い家ほど\n値引きも大きいんだ",
+      "speech": "しかも、使う量が多い家ほど値引きも大きい。困っている家に多く届くとは限らないんだ。",
+      "sourceIds": ["s1"],
+      "panel": [
+        [
+          {
+            "card": "月200kWhの家",
+            "prefix": "値引き ",
+            "value": "900円",
+            "color": "navy"
+          },
+          {
+            "card": "月600kWhの家",
+            "prefix": "値引き ",
+            "value": "2,700円",
+            "color": "red"
+          }
+        ],
+        [
+          {
+            "caption": "4.5円×使用量で計算",
+            "size": 32
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "hamster",
+      "kind": "idea",
+      "duration": 5.4,
+      "text": "でも、早く届くのが大事。\n調べているうちに\n冬が終わっちゃう",
+      "speech": "でも、早く届くのが大事だよ。収入を調べているうちに、冬が終わっちゃう。",
+      "panel": [
+        [
+          {
+            "caption": "意見① いま届く値引きを優先"
+          }
+        ],
+        [
+          {
+            "box": "寒い時期の暖房を\nがまんさせない",
+            "color": "navy"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "munchkin",
+      "kind": "idea",
+      "duration": 6,
+      "text": "同じお金を省エネに回せば、\n来年以降の電気代も\n減るはずだよ",
+      "speech": "同じお金を断熱や省エネに回せば、来年以降の電気代も減るはずだよ。",
+      "panel": [
+        [
+          {
+            "caption": "意見② 省エネにお金を回す"
+          }
+        ],
+        [
+          {
+            "box": "断熱・省エネ家電"
+          },
+          {
+            "arrow": true
+          },
+          {
+            "box": "来年以降の\n電気代が減る",
+            "color": "navy"
+          }
+        ]
+      ]
+    },
+    {
+      "speaker": "otter",
+      "kind": "summary",
+      "duration": 5,
+      "text": "いまの値引きか、\n将来の省エネか。ここは\n意見が割れたままだね",
+      "speech": "いまの値引きか、将来の省エネか。ここは、意見が割れたままだね。",
+      "panel": [
+        [
+          {
+            "box": "いま届く\n値引き",
+            "color": "navy"
+          },
+          {
+            "arrow": "or"
+          },
+          {
+            "box": "将来の\n省エネ",
+            "color": "red"
+          }
+        ]
+      ]
+    }
+  ],
+  "closing": {
+    "speaker": "otter",
+    "duration": 4,
+    "title": ["あなたは", "どう思う？"],
+    "speech": "あなたは、どう思う？くわしくは、記事で。"
+  }
+}
