@@ -244,8 +244,8 @@
         const side = s.speaker === "otter" ? "left" : "right" // 聞き役は左、答える側は右
         const cite = [
           ...new Set(
-            (s.sourceIds || []).map(
-              (id) => sources.find((x) => x.id === id).publisher
+            (s.sourceIds || []).map((id) =>
+              sources.find((x) => x.id === id).publisher.replace(/（.*?）/g, "")
             )
           ),
         ].join("、")
@@ -317,6 +317,9 @@ ${cite ? `<div class="abs src">出典：${esc(cite)}</div>` : ""}
         const found = []
         for (const [n, s] of shots.entries()) {
           await render(s.start + s.duration - 0.05)
+          const src = document.querySelector("#stage .src")
+          if (src && src.offsetHeight > 50)
+            found.push(`画面${n + 1}: ${src.textContent}`)
           for (const e of document.querySelectorAll(
             "#stage .p, #stage .bub > div:not(.abs)"
           )) {

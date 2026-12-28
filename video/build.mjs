@@ -42,7 +42,16 @@ if (!id || !/^[a-z0-9-]+$/.test(id))
     "使い方: pnpm video <記事ID> [--lines | --check | --voicevox <フォルダ>]"
   )
 
-const script = readJson(HERE, "scripts", `${id}.json`)
+const scriptDir = path.join(HERE, "scripts")
+if (!fs.existsSync(path.join(scriptDir, `${id}.json`)))
+  fail(
+    `台本がありません: ${id}\ngit pull で最新にするか、次の中から選んでください:\n${fs
+      .readdirSync(scriptDir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => `  ${path.basename(f, ".json")}`)
+      .join("\n")}`
+  )
+const script = readJson(scriptDir, `${id}.json`)
 const topic = readJson(ROOT, "content/topics", `${script.topicId}.json`)
 const voices = readJson(HERE, "voices.json")
 const errors = validateScript(script, topic, voices)
