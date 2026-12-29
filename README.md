@@ -34,6 +34,8 @@ app/                     ページ（App Router）
   topics/                記事一覧・記事詳細 /topics/{id}/
   categories/            カテゴリ一覧・カテゴリ別一覧
   characters/            キャラクター一覧・プロフィール /characters/{id}/
+  themes/                テーマ別まとめ /themes/{id}/
+  study/                 学習用ページ（ディベートのテーマ・小論文の時事テーマ）
   elections/ about/ sources/ privacy/
   sitemap.ts robots.ts not-found.tsx
 components/
@@ -45,11 +47,13 @@ content/
   templates/topic.template.json  記事テンプレート（全フィールドの記入例）
   categories.json        カテゴリ定義
   category-guides.json   カテゴリページの解説（概要・主な論点・用語・まず読みたい記事・関連カテゴリ）
+  themes.json            テーマ別まとめページの解説（カテゴリをまたいで記事を集める）
+  study-guides.json      学習用ページの論題・問いと、参照する記事
   article-types.json     記事形式（WHY / DISCUSSION / BENEFIT / COMPARISON / ELECTION）
   personas.json          標準の登場人物（生活者・経済・社会保障・行政・地方・進行役）
   characters.json        公式キャラクター（4匹）のプロフィール・配色・画像
   article-plans.json     記事の企画候補（カテゴリ別。未作成のためページは生成しない）
-  elections.json         選挙特集データ（政策比較）
+  elections.json         選挙特集データ（日程・政策比較）
 lib/
   types.ts               コンテンツの型定義
   validate.ts            記事データの検証（ビルド時に実行）
@@ -85,15 +89,16 @@ public/
 - `sections` は雑談の前に番号付きの見出しで表示される。基本情報・背景、データ（調査時期・対象・出典付き）、事実と解釈・立場の違いを書き、雑談では基礎知識を繰り返さない
 - 本文（paragraph・callout・list）、雑談の発言、`answer.text` では `[説明的なリンクテキスト](/topics/{id}/)` の形でサイト内リンクを書ける。サイト内パス（`/` で始まり `/` で終わる）のみ許可し、存在しない記事・非公開記事へのリンクはビルドエラーになる。「こちら」などのリンクテキストは使わない
 - トップの注目トピックには `publishedAt` の新しい順に3本、「新着の雑談」にはその次の6本を自動で表示する（同日の記事は id 順）。`related` で関連記事を明示指定（指定順に表示）。足りない分は共通タグの多い記事から自動で補い、同じカテゴリというだけの記事は選ばない。本文中ですでにリンクしている記事は後回しにする
+- 公開記事は、ほかの公開記事（本文中のリンクか関連記事）から1本以上リンクされている必要がある。リンクのない記事があるとテストが失敗するので、新しい記事を追加したら、関連する既存記事の本文にもリンクを足す
 - `readingTime` を省略すると本文量から自動算出
 
 ## 初期コンテンツの状況
 
 初期の20テーマすべてに、チャット形式のAIディスカッション（メインコンテンツ）を作成済み。
 
-- 公開（74本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates`・`rejected-bill-passed`・`yen-intervention-limits`・`electricity-subsidy-on-off`・`rice-price-fall-farmers`・`nursing-care-20-percent`・`imperial-house-law-revision`・`otc-similar-drug-extra-charge`・`high-cost-medical-care-cap`・`school-lunch-free-remaining-cost`・`bicycle-blue-ticket`・`employment-for-skill-development`・`child-support-levy-single-tax`・`foreign-crime-statistics`、2026-12-25 に `civilian-control-necessity` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
+- 公開（80本。初期20テーマすべてと、企画候補などから作成した `ldp-regional-strength`・`japanese-religiosity`・`education-civil-servants-restrictions`・`nvidia-ceo-ai-bubble`・`president-stock-trading`・`political-organizations-accounting`・`criminal-responsibility`、2026-11-18 に企画候補24本すべてを記事化して公開、2026-12-11 に `sexual-minorities-mental-illness`・`nisa-ponzi-scheme`・`diet-scandal-separate-venue`、2026-12-12 に `why-single-member-districts`、2026-12-13 に `pachinko-three-shop-system`・`public-gambling-legal`・`why-elderly-medical-costs-low`、2026-12-24 に `benefits-of-cutting-diet-seats`・`why-boj-raises-rates`・`rejected-bill-passed`・`yen-intervention-limits`・`electricity-subsidy-on-off`・`rice-price-fall-farmers`・`nursing-care-20-percent`・`imperial-house-law-revision`・`otc-similar-drug-extra-charge`・`high-cost-medical-care-cap`・`school-lunch-free-remaining-cost`・`bicycle-blue-ticket`・`employment-for-skill-development`・`child-support-levy-single-tax`・`foreign-crime-statistics`、2026-12-25 に `civilian-control-necessity`、2026-12-30 に `unified-local-elections`・`early-voting`・`blank-vote`・`overturn-vs-override-vote`・`child-support-levy-who-pays`・`worker-support-payment` を追加）：数値・制度は政府等の一次情報で確認できる範囲に限定して記述
 - 国会審議中のテーマ（`selective-surname`）は、2026-11-16 時点の審議状況を記載。成立・修正があれば本文と `updatedAt` を更新する
-- 食料品の消費税減税（`consumption-tax`）は、2026-12-14 に成立・12-18 に公布されたことを反映済み。支援金の政令や財源が決まったら追記する
+- 食料品の消費税減税（`consumption-tax`）は、2026-12-14 に成立・12-18 に公布されたことを反映済み。支援金（`worker-support-payment`）は、2026-12-30 時点の政府案の金額・条件で記載。政令が公布されたら、両方の記事と `content/themes.json` を更新する
 - 衆議院の定数削減（`number-of-diet-members`・`two-party-system`・`benefits-of-cutting-diet-seats`）は、2026-12-23 に成立したことを反映済み。施行されたら定数の数値を更新する
 - 日銀の利上げ（`why-boj-raises-rates`・`weak-yen`）は、2026-12-18 の決定（政策金利1.5%程度）時点で記載。次の決定で変更があれば本文と `updatedAt` を更新する
 - 為替介入（`yen-intervention-limits`）は、2026-11-26 までの実績で記載。11月27日以降分は 2026-12-30 に公表予定で、介入があれば本文と `updatedAt` を更新する
@@ -106,13 +111,21 @@ public/
 - 給食費の支援（`school-lunch-free-remaining-cost`）は、2027年度の基準額と中学校の扱いが未確認。2027年度予算案の決定後に確認する
 - 自転車の青切符（`bicycle-blue-ticket`）は、2026年4〜9月の暫定値で記載。1年分の件数が公表されたら更新する
 - 育成就労（`employment-for-skill-development`）は、2027-04-01 の開始前の内容で記載。受け入れ見込み数（`immigration` にも記載）は 2026-12-15 の閣議決定時点。分野別運用方針の変更や制度の開始に合わせて更新する
-- 子ども・子育て支援金（`child-support-levy-single-tax`）は、2026年度の支援金率で記載。2027年度の率が決まったら更新する
+- 子ども・子育て支援金（`child-support-levy-single-tax`・`child-support-levy-who-pays`）は、2026-12-25 公表の 2027年度の率（0.29%）と試算を反映済み。2028年度の率が決まったら更新する
+- 統一地方選（`unified-local-elections`・`content/elections.json`）は、2027年4月の選挙前の内容で記載。選挙後に投票率・無投票の数値を更新し、選挙特集の日程を片付ける
 - 外国人の犯罪（`foreign-crime-statistics`）は、2025年の確定値で記載。2026年の確定値（2027年春の公表見込み）が出たら更新する
 - 文民統制（`civilian-control-necessity`）は、特別防衛監察の初期報告案を伝える報道（2026-12-25 の公表前）に基づく。公表された報告の内容に合わせて更新する
 
 ## カテゴリページ
 
 `content/category-guides.json` にカテゴリ id ごとの解説を書く。`title`・`description` はカテゴリページの `<title>`・meta description になるため、カテゴリごとに固有の内容にする。`issues[].topicIds`・`featured` には記事 id、`related` にはカテゴリ id を入れる（存在しない id はビルドエラー。非公開記事は表示時に除外）。用語の説明など事実に関わる記述は、該当記事で出典を確認できる範囲にとどめる。
+
+## テーマ別まとめ・学習用ページ・選挙特集
+
+- **テーマ別まとめ**（`content/themes.json` → `/themes/{id}/`）：カテゴリをまたいで、同じ疑問の流れで読める記事を集める。項目はカテゴリページの解説と同じで、`id`・`name`・`lead`・`updatedAt` を加える。タグごとに機械的に作らず、記事が5本以上あり、固有の解説を書けるテーマだけを追加する。記事ページとカテゴリページからは自動でリンクされる
+- **学習用ページ**（`content/study-guides.json` → `/study/debate/`・`/study/essay/`）：論題・問いと記事 id だけを書く。根拠・事実・論点は記事の `summary` から自動で表示する。ディベートの論題（`motion`）は、記事の `argumentsFor` が賛成側になる向きで書く
+- **選挙特集**（`content/elections.json` → `/elections/`）：`schedule`（告示日・投票日）、`source`（出典）、`topicIds`（関連記事）、`issues`（争点と各政党・候補者の主張）を選挙ごとに書く
+- `themes.json`・`study-guides.json` の内容を見直したら `updatedAt` を、選挙特集を更新したら `app/sitemap.ts` の日付を更新する
 
 ## ディスカッション（メインコンテンツ）の書き方
 

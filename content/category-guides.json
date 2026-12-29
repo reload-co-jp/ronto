@@ -13,7 +13,8 @@
         "topicIds": [
           "consumption-tax",
           "national-debt",
-          "electricity-subsidy-on-off"
+          "electricity-subsidy-on-off",
+          "worker-support-payment"
         ]
       },
       {
@@ -69,13 +70,20 @@
           "two-party-system",
           "number-of-diet-members",
           "benefits-of-cutting-diet-seats",
-          "rejected-bill-passed"
+          "rejected-bill-passed",
+          "overturn-vs-override-vote"
         ]
       },
       {
         "title": "有権者は何を基準に投票し、なぜ棄権するのか",
         "text": "支持政党を持たない人が増えていることは、政治への無関心と同じとは限りません。投票率や公約との関係も含めて、調査データから考えます。",
-        "topicIds": ["independent-voters", "voter-turnout", "campaign-promises"]
+        "topicIds": [
+          "independent-voters",
+          "voter-turnout",
+          "campaign-promises",
+          "early-voting",
+          "blank-vote"
+        ]
       },
       {
         "title": "政治とお金・組織の関係はどうなっているのか",
@@ -134,7 +142,7 @@
       {
         "title": "地方の政治はどのように動いているのか",
         "text": "地方では特定の政党が強いと言われる背景には、選挙制度や地域の組織のあり方がかかわっています。",
-        "topicIds": ["ldp-regional-strength"]
+        "topicIds": ["ldp-regional-strength", "unified-local-elections"]
       }
     ],
     "basics": [
@@ -232,7 +240,8 @@
         "topicIds": [
           "consumption-tax",
           "national-debt",
-          "child-support-levy-single-tax"
+          "child-support-levy-single-tax",
+          "child-support-levy-who-pays"
         ]
       },
       {

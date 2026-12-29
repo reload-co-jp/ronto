@@ -5,6 +5,8 @@ import categoriesJson from "@/content/categories.json"
 import categoryGuidesJson from "@/content/category-guides.json"
 import articlePlansJson from "@/content/article-plans.json"
 import personasJson from "@/content/personas.json"
+import studyGuidesJson from "@/content/study-guides.json"
+import themesJson from "@/content/themes.json"
 import { characters } from "./characters"
 import { showDrafts } from "./site"
 import {
@@ -15,8 +17,11 @@ import {
   CategoryGuide,
   DiscussionMessage,
   Persona,
+  StudyGuides,
+  Theme,
   Topic,
   TopicCardData,
+  TopicGuide,
 } from "./types"
 import { stripInlineLinks } from "./inline-links"
 import { validateTopic } from "./validate"
@@ -101,16 +106,29 @@ export const getTopic = (id: string) =>
 export const getTopicsByCategory = (categoryId: string) =>
   getVisibleTopics().filter((t) => t.category === categoryId)
 
-const categoryGuides = categoryGuidesJson as Record<string, CategoryGuide>
+const categoryGuides: Record<string, CategoryGuide | undefined> =
+  categoryGuidesJson
+
+export type ResolvedGuide<T extends TopicGuide = TopicGuide> = Omit<
+  T,
+  "issues"
+> & {
+  issues: (TopicGuide["issues"][number] & { topics: Topic[] })[]
+  featuredTopics: Topic[]
+  relatedCategories: Category[]
+}
 
 /**
- * カテゴリページの解説。記事・カテゴリ id の誤りはビルド時に例外にする。
+ * カテゴリ・テーマの解説に、記事とカテゴリの実体を結び付ける。
+ * 記事・カテゴリ id の誤りはビルド時に例外にする。
  * 非公開の記事は表示時に除く（下書き記事を挙げておけるように）。
  */
-export const getCategoryGuide = (categoryId: string) => {
-  const guide = categoryGuides[categoryId]
-  if (!guide) return undefined
-  const all = new Map(loadAllTopics().map((t) => [t.id, t]))
+const resolveGuide = <T extends TopicGuide>(
+  guide: T,
+  source: string,
+  ownCategoryId?: string
+): ResolvedGuide<T> => {
+  const all = new Set(loadAllTopics().map((t) => t.id))
   const errors: string[] = []
   const topicIds = [
     ...guide.featured,
@@ -119,12 +137,9 @@ export const getCategoryGuide = (categoryId: string) => {
   for (const id of topicIds)
     if (!all.has(id)) errors.push(`記事 ${id} が存在しない`)
   for (const id of guide.related)
-    if (!getCategory(id) || id === categoryId)
+    if (!getCategory(id) || id === ownCategoryId)
       errors.push(`関連カテゴリ ${id} が不正`)
-  if (errors.length)
-    throw new Error(
-      `category-guides.json (${categoryId}): ${errors.join(", ")}`
-    )
+  if (errors.length) throw new Error(`${source}: ${errors.join(", ")}`)
   const visible = (ids: string[]) =>
     ids.map((id) => getTopic(id)).filter((t): t is Topic => !!t)
   return {
@@ -135,7 +150,58 @@ export const getCategoryGuide = (categoryId: string) => {
   }
 }
 
+/** カテゴリページの解説 */
+export const getCategoryGuide = (categoryId: string) => {
+  const guide = categoryGuides[categoryId]
+  return (
+    guide &&
+    resolveGuide(guide, `category-guides.json (${categoryId})`, categoryId)
+  )
+}
+
 export const categoryGuideIds = () => Object.keys(categoryGuides)
+
+/** テーマ別まとめ。カテゴリをまたいで、同じ疑問の流れで読む記事を集める */
+export const themes: Theme[] = themesJson
+export const themePath = (id: string) => `/themes/${id}/`
+
+export const getTheme = (id: string) => {
+  const theme = themes.find((t) => t.id === id)
+  if (!theme) return undefined
+  const guide = resolveGuide(theme, `themes.json (${id})`)
+  const topics = [
+    ...new Map(
+      guide.issues.flatMap((i) => i.topics).map((t) => [t.id, t])
+    ).values(),
+  ]
+  return { ...guide, topics }
+}
+
+/** 記事が含まれるテーマ */
+export const getThemesOfTopic = (topicId: string) =>
+  themes.filter((t) => t.issues.some((i) => i.topicIds.includes(topicId)))
+
+const studyGuides: StudyGuides = studyGuidesJson
+export const studyGuidesUpdatedAt = studyGuides.updatedAt
+
+/** 学習用ページの項目に記事を結び付ける。公開されていない記事の指定は例外にする */
+const resolveStudyItems = <T extends { topicId: string }>(
+  groups: { title: string; items: T[] }[]
+) =>
+  groups.map((g) => ({
+    ...g,
+    items: g.items.map((item) => {
+      const topic = getTopic(item.topicId)
+      if (!topic)
+        throw new Error(
+          `study-guides.json: 記事 ${item.topicId} が存在しないか、公開されていない`
+        )
+      return { ...item, topic }
+    }),
+  }))
+
+export const getDebateGroups = () => resolveStudyItems(studyGuides.debate)
+export const getEssayGroups = () => resolveStudyItems(studyGuides.essay)
 
 /**
  * 関連記事: 明示指定（related の順）→ 共通タグの多い順 に最大 limit 件。

@@ -46,6 +46,7 @@ export const RESERVED_SECTION_IDS = [
   "further",
   "sources",
   "related",
+  "themes",
 ]
 
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

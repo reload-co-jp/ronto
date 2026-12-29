@@ -3,6 +3,10 @@ import {
   categories,
   categoryPath,
   getVisibleTopics,
+  getTheme,
+  studyGuidesUpdatedAt,
+  themePath,
+  themes,
   topicPath,
 } from "@/lib/content"
 import { characterPath, characters } from "@/lib/characters"
@@ -20,7 +24,7 @@ const PAGE_UPDATED_AT = {
   "/about/": "2026-12-05",
   "/sources/": "2026-11-04",
   "/privacy/": "2026-11-04",
-  "/elections/": "2026-11-04",
+  "/elections/": "2026-12-30",
   "/characters/": "2026-11-06",
 } as const
 
@@ -50,6 +54,9 @@ const sitemap = (): MetadataRoute.Sitemap => {
         latestTopicOf(topics.filter((t) => t.type === "election")),
       ]),
     ],
+    ["/themes/", latestOf(themes.map((t) => t.updatedAt))],
+    ["/study/debate/", studyGuidesUpdatedAt],
+    ["/study/essay/", studyGuidesUpdatedAt],
     ["/about/", PAGE_UPDATED_AT["/about/"]],
     ["/sources/", PAGE_UPDATED_AT["/sources/"]],
     ["/privacy/", PAGE_UPDATED_AT["/privacy/"]],
@@ -63,6 +70,13 @@ const sitemap = (): MetadataRoute.Sitemap => {
     ...categories.map((c) => ({
       url: absoluteUrl(categoryPath(c.id)),
       lastModified: latestTopicOf(topics.filter((t) => t.category === c.id)),
+    })),
+    ...themes.map((t) => ({
+      url: absoluteUrl(themePath(t.id)),
+      lastModified: latestOf([
+        t.updatedAt,
+        latestTopicOf(getTheme(t.id)!.topics),
+      ]),
     })),
     ...characters.map((c) => ({
       url: absoluteUrl(characterPath(c.id)),

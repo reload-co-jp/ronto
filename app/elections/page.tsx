@@ -10,34 +10,25 @@ import {
 import { Prose } from "@/components/ui/Prose"
 import { css, mq, Style } from "@/components/ui/Style"
 import electionsJson from "@/content/elections.json"
-import { getVisibleTopics, toCardData } from "@/lib/content"
+import {
+  getTopic,
+  getVisibleTopics,
+  themePath,
+  toCardData,
+  topicPath,
+} from "@/lib/content"
 import { formatDate } from "@/lib/format"
 import { pageMetadata } from "@/lib/seo"
+import { ElectionFeature } from "@/lib/types"
 
-/**
- * 選挙特集のデータ構造（content/elections.json）。
- * 選挙ごとに争点と、各政党・候補者の公約（一次情報の URL 付き）を並べて比較できる。
- */
-interface ElectionFeature {
-  id: string
-  title: string
-  electionDate: string
-  description: string
-  issues: {
-    id: string
-    title: string
-    topicIds?: string[]
-    positions: { name: string; summary: string; sourceUrl: string }[]
-  }[]
-}
-
+/** 選挙特集（content/elections.json）。争点ごとに各政党・候補者の公約を並べて比較できる */
 const features = (electionsJson as { features: ElectionFeature[] }).features
 
 const description =
-  "選挙の前に知っておきたい争点を、立場の違いが分かるように整理する特集ページです。投票に行かないと何が起こるのかなど、選挙をテーマにした記事もまとめています。"
+  "2027年4月の統一地方選の日程と、選挙の前に知っておきたい仕組みをまとめた特集ページです。期日前投票のやり方や白票の扱いなど、投票の疑問に答える記事も案内しています。"
 
 export const metadata = pageMetadata({
-  title: "選挙・特集",
+  title: "選挙特集｜統一地方選2027の日程と投票の基礎知識",
   description,
   path: "/elections/",
 })
@@ -79,6 +70,40 @@ const styles = css`
   .Issue_src {
     font-size: 0.75rem;
   }
+  .Schedule {
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  .Schedule table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--c-surface);
+    font-size: 0.92rem;
+  }
+  .Schedule th,
+  .Schedule td {
+    border: 1px solid var(--c-ink);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .Schedule thead th {
+    background: var(--c-yellow);
+    white-space: nowrap;
+  }
+  .Schedule_src {
+    font-size: 0.8rem;
+    color: var(--c-text-sub);
+  }
+  .Feature_links {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .Feature_links a {
+    color: var(--c-navy);
+    font-weight: 600;
+  }
 `
 
 const ElectionsPage = () => {
@@ -95,8 +120,51 @@ const ElectionsPage = () => {
         <Section key={f.id} labelledBy={`feature-${f.id}`}>
           <SectionHeading id={`feature-${f.id}`} title={f.title} />
           <p style={{ marginBottom: 20 }}>
-            投票日：{formatDate(f.electionDate)} ／ {f.description}
+            {!f.schedule && <>投票日：{formatDate(f.electionDate)} ／ </>}
+            {f.description}
           </p>
+          {f.schedule && (
+            <div className="Schedule">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">選挙</th>
+                    <th scope="col">告示日</th>
+                    <th scope="col">投票日</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {f.schedule.map((s) => (
+                    <tr key={s.label}>
+                      <th scope="row">{s.label}</th>
+                      <td>{formatDate(s.notice)}</td>
+                      <td>{formatDate(s.election)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {f.source && (
+            <p className="Schedule_src">
+              出典：
+              <a href={f.source.url} target="_blank" rel="noopener noreferrer">
+                {f.source.title}
+              </a>
+            </p>
+          )}
+          {f.topicIds && (
+            <ul className="Feature_links">
+              {f.topicIds
+                .map((id) => getTopic(id))
+                .filter((t) => t !== undefined)
+                .map((t) => (
+                  <li key={t.id}>
+                    <Link href={topicPath(t.id)}>→ {t.title}</Link>
+                  </li>
+                ))}
+            </ul>
+          )}
           {f.issues.map((issue) => (
             <div className="Issue" key={issue.id}>
               <h3 className="Issue_title">{issue.title}</h3>
@@ -134,6 +202,15 @@ const ElectionsPage = () => {
             </p>
           </Prose>
         )}
+      </Section>
+
+      <Section labelledBy="election-theme">
+        <SectionHeading id="election-theme" title="もっとくわしく知る" />
+        <p>
+          小選挙区制の理由や国会議員の定数など、制度の全体像は
+          <Link href={themePath("election-system")}>選挙の仕組みのまとめ</Link>
+          で順番に読めます。
+        </p>
       </Section>
 
       <Section labelledBy="election-policy">

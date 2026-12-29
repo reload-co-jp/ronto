@@ -200,7 +200,9 @@
       "expression": "thinking",
       "sourceIds": ["s5", "s6"]
     },
-    { "divider": "循環取引って不正なの？" },
+    {
+      "divider": "循環取引って不正なの？"
+    },
     {
       "speaker": "otter",
       "text": "ぶっちゃけ、自分が出資した会社に自分のGPUを買ってもらうって、ズルじゃないの？ 「循環取引」って、なんか悪いことしてる響きだよね。",
@@ -227,7 +229,9 @@
       "expression": "thinking",
       "sourceIds": ["s5"]
     },
-    { "divider": "暮らしへの影響は？" },
+    {
+      "divider": "暮らしへの影響は？"
+    },
     {
       "speaker": "hamster",
       "text": "極端な話、もし明日AI株が半分になったら、私たちの暮らしはどうなるの？ NISAで世界の株の投資信託を買ってる同僚も多いし。",
@@ -247,7 +251,9 @@
       "kind": "agree",
       "expression": "normal"
     },
-    { "divider": "深掘り：なぜバブルかどうか分からない？" },
+    {
+      "divider": "深掘り：なぜバブルかどうか分からない？"
+    },
     {
       "speaker": "otter",
       "text": "そもそも、なんでバブルかどうかって、その時は分からないの？",
@@ -453,7 +459,7 @@
       "accessedAt": "2026-12-05"
     }
   ],
-  "related": [],
+  "related": ["nisa-ponzi-scheme", "president-stock-trading"],
   "editorial": {
     "aiGenerated": true,
     "factCheckedAt": "2026-11-18",

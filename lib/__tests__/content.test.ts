@@ -6,13 +6,19 @@ import {
   categories,
   categoryGuideIds,
   getCategoryGuide,
+  getDebateGroups,
+  getEssayGroups,
   getRelatedTopics,
+  getTheme,
   getVisibleTopics,
   loadAllTopics,
   personas,
   readingTimeOf,
   resolveImage,
+  themes,
 } from "../content"
+import electionsJson from "@/content/elections.json"
+import { ElectionFeature } from "../types"
 import { SEO_TITLE_MAX, TopicValidationError, validateTopic } from "../validate"
 
 const ctx = {
@@ -215,6 +221,79 @@ describe("getRelatedTopics", () => {
       )
       for (const r of related.slice(visibleRelated.length))
         expect(r.tags.some((tag) => t.tags.includes(tag))).toBe(true)
+    }
+  })
+})
+
+describe("記事どうしのリンク", () => {
+  it("すべての公開記事が、ほかの記事から1本以上リンクされている", () => {
+    const topics = getVisibleTopics()
+    const linked = new Set(
+      topics.flatMap((t) =>
+        [
+          ...(t.linkedTopicIds ?? []),
+          ...getRelatedTopics(t).map((r) => r.id),
+        ].filter((id) => id !== t.id)
+      )
+    )
+    // 失敗したら、関連する記事の本文か related にリンクを追加する
+    expect(topics.map((t) => t.id).filter((id) => !linked.has(id))).toEqual([])
+  })
+})
+
+describe("getTheme", () => {
+  it("すべてのテーマの記事・カテゴリの指定が正しい", () => {
+    for (const t of themes) {
+      const theme = getTheme(t.id)!
+      expect(theme.topics.length).toBeGreaterThanOrEqual(5)
+      expect(theme.featuredTopics.length).toBeGreaterThan(0)
+      expect(theme.basics.length).toBeGreaterThan(0)
+      expect(t.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+    expect(getTheme("does-not-exist")).toBeUndefined()
+  })
+
+  it("id・title・description が重複せず、カテゴリページとも異なる", () => {
+    const guides = categories.map((c) => getCategoryGuide(c.id)!)
+    const unique = (values: string[]) =>
+      expect(new Set(values).size).toBe(values.length)
+    unique(themes.map((t) => t.id))
+    unique([...themes, ...guides].map((g) => g.title))
+    unique([...themes, ...guides].map((g) => g.description))
+  })
+})
+
+describe("学習用ページ", () => {
+  it("ディベートの論題には、賛成・反対の両方の根拠がある", () => {
+    const items = getDebateGroups().flatMap((g) => g.items)
+    for (const { topic } of items) {
+      expect(topic.summary.argumentsFor.length).toBeGreaterThanOrEqual(2)
+      expect(topic.summary.argumentsAgainst.length).toBeGreaterThanOrEqual(2)
+    }
+    expect(new Set(items.map((i) => i.topicId)).size).toBe(items.length)
+  })
+
+  it("小論文の問いには、事実と論点がある", () => {
+    const items = getEssayGroups().flatMap((g) => g.items)
+    for (const { topic } of items) {
+      expect(topic.summary.knownFacts.length).toBeGreaterThanOrEqual(2)
+      expect(topic.summary.openQuestions.length).toBeGreaterThanOrEqual(2)
+    }
+    expect(new Set(items.map((i) => i.topicId)).size).toBe(items.length)
+  })
+})
+
+describe("content/elections.json", () => {
+  it("記事の指定が正しく、告示日は投票日より前", () => {
+    const { features } = electionsJson as { features: ElectionFeature[] }
+    const ids = new Set(getVisibleTopics().map((t) => t.id))
+    for (const f of features) {
+      for (const id of [
+        ...(f.topicIds ?? []),
+        ...f.issues.flatMap((i) => i.topicIds ?? []),
+      ])
+        expect(ids.has(id)).toBe(true)
+      for (const s of f.schedule ?? []) expect(s.notice < s.election).toBe(true)
     }
   })
 })

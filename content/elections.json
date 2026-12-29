@@ -1,3 +1,44 @@
 {
-  "features": []
+  "features": [
+    {
+      "id": "unified-local-2027",
+      "title": "2027年 統一地方選挙の日程",
+      "electionDate": "2027-04-11",
+      "description": "4年に一度、全国の自治体の長と議員を選ぶ選挙です。任期満了の時期によって対象が決まるため、4月に選挙がない自治体もあります。住んでいる街の選挙は、選挙管理委員会の案内で確かめてください。",
+      "schedule": [
+        { "label": "知事", "notice": "2027-03-25", "election": "2027-04-11" },
+        {
+          "label": "政令指定都市の市長",
+          "notice": "2027-03-28",
+          "election": "2027-04-11"
+        },
+        {
+          "label": "道府県議会・政令指定都市議会の議員",
+          "notice": "2027-04-02",
+          "election": "2027-04-11"
+        },
+        {
+          "label": "そのほかの市長・市議会議員、東京の区長・区議会議員",
+          "notice": "2027-04-18",
+          "election": "2027-04-25"
+        },
+        {
+          "label": "町村長・町村議会議員",
+          "notice": "2027-04-20",
+          "election": "2027-04-25"
+        }
+      ],
+      "source": {
+        "title": "総務省「地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律案の概要」",
+        "url": "https://www.soumu.go.jp/main_content/001096558.pdf"
+      },
+      "topicIds": [
+        "unified-local-elections",
+        "early-voting",
+        "blank-vote",
+        "voter-turnout"
+      ],
+      "issues": []
+    }
+  ]
 }
