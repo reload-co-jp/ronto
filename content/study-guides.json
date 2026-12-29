@@ -1,0 +1,152 @@
+{
+  "updatedAt": "2026-12-30",
+  "debate": [
+    {
+      "title": "お金・税金・働き方",
+      "items": [
+        {
+          "motion": "食料品の消費税は引き下げるべきである",
+          "topicId": "consumption-tax"
+        },
+        {
+          "motion": "最低賃金は大きく引き上げるべきである",
+          "topicId": "minimum-wage"
+        },
+        {
+          "motion": "高齢者の医療費の窓口負担は増やすべきである",
+          "topicId": "elderly-medical-costs"
+        },
+        {
+          "motion": "ストライキは日本でももっと行われるべきである",
+          "topicId": "strikes-in-japan"
+        }
+      ]
+    },
+    {
+      "title": "政治・国の仕組み",
+      "items": [
+        {
+          "motion": "国会議員の数は減らすべきである",
+          "topicId": "number-of-diet-members"
+        },
+        {
+          "motion": "中央官庁は地方に移転すべきである",
+          "topicId": "relocating-ministries"
+        },
+        { "motion": "防衛費は増やすべきである", "topicId": "defense-spending" },
+        {
+          "motion": "原子力発電所は再稼働すべきである",
+          "topicId": "nuclear-restart"
+        }
+      ]
+    },
+    {
+      "title": "学校・家族・ジェンダー",
+      "items": [
+        {
+          "motion": "高校や大学は無償化すべきである",
+          "topicId": "free-education"
+        },
+        {
+          "motion": "公立の男女別学は共学にすべきである",
+          "topicId": "single-sex-schools"
+        },
+        {
+          "motion": "大学入試に女子枠を設けるべきである",
+          "topicId": "womens-universities-quotas"
+        },
+        {
+          "motion": "選択的夫婦別姓を導入すべきである",
+          "topicId": "selective-surname"
+        },
+        {
+          "motion": "男性の育児休業の取得を義務にすべきである",
+          "topicId": "mandatory-paternity-leave"
+        }
+      ]
+    },
+    {
+      "title": "国際・共生",
+      "items": [
+        {
+          "motion": "外国人の受け入れを広げるべきである",
+          "topicId": "immigration"
+        },
+        {
+          "motion": "外国人による土地の購入は規制すべきである",
+          "topicId": "foreign-land-purchases"
+        }
+      ]
+    }
+  ],
+  "essay": [
+    {
+      "title": "人口・地域",
+      "items": [
+        {
+          "question": "少子化の進む社会で、国はなにを支援すべきか",
+          "topicId": "birthrate-policy"
+        },
+        {
+          "question": "東京への人口集中は、解消すべき問題か",
+          "topicId": "tokyo-concentration"
+        },
+        {
+          "question": "お米の値下がりから、農業の支え方を考える",
+          "topicId": "rice-price-fall-farmers"
+        }
+      ]
+    },
+    {
+      "title": "経済・財政",
+      "items": [
+        {
+          "question": "円安は、日本の暮らしにとって良いことか悪いことか",
+          "topicId": "weak-yen"
+        },
+        {
+          "question": "国の借金は、減らすことを優先すべきか",
+          "topicId": "national-debt"
+        },
+        {
+          "question": "世代のあいだで、医療費の負担をどう分け合うか",
+          "topicId": "elderly-medical-costs"
+        }
+      ]
+    },
+    {
+      "title": "社会・多様性",
+      "items": [
+        {
+          "question": "統計は、外国人への見方をどう変えるか",
+          "topicId": "foreign-crime-statistics"
+        },
+        {
+          "question": "多文化共生に必要なのは、ルールか歩み寄りか",
+          "topicId": "adapting-to-japanese-culture"
+        },
+        {
+          "question": "「機会の平等」と「結果の平等」は両立するか",
+          "topicId": "women-managers-fairness"
+        }
+      ]
+    },
+    {
+      "title": "政治・情報",
+      "items": [
+        {
+          "question": "若い世代の投票率は、どうすれば上がるか",
+          "topicId": "voter-turnout"
+        },
+        {
+          "question": "便利さと個人情報の保護を、どう両立させるか",
+          "topicId": "my-number"
+        },
+        {
+          "question": "自衛隊を政治が統制するのは、なぜ大切か",
+          "topicId": "civilian-control-necessity"
+        }
+      ]
+    }
+  ]
+}

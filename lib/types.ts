@@ -37,8 +37,8 @@ export interface Category {
   color: string
 }
 
-/** カテゴリページの解説（content/category-guides.json） */
-export interface CategoryGuide {
+/** カテゴリ・テーマのページに共通する解説 */
+export interface TopicGuide {
   /** ページタイトル（<title>・h1） */
   title: string
   description: string
@@ -49,6 +49,49 @@ export interface CategoryGuide {
   featured: string[]
   /** 関連するカテゴリ */
   related: string[]
+}
+
+/** カテゴリページの解説（content/category-guides.json） */
+export type CategoryGuide = TopicGuide
+
+/** カテゴリをまたいで記事を集めるまとめページ（content/themes.json） */
+export interface Theme extends TopicGuide {
+  id: string
+  /** 一覧・パンくずなどで使う短い名前 */
+  name: string
+  lead: string
+  /** 解説を最後に見直した日（YYYY-MM-DD） */
+  updatedAt: string
+}
+
+/** 学習用ページのデータ（content/study-guides.json） */
+export interface StudyGuides {
+  updatedAt: string
+  /** 論題は、記事の summary.argumentsFor が賛成側になる向きで書く */
+  debate: { title: string; items: { motion: string; topicId: string }[] }[]
+  essay: { title: string; items: { question: string; topicId: string }[] }[]
+}
+
+/** 選挙特集（content/elections.json） */
+export interface ElectionFeature {
+  id: string
+  title: string
+  /** 最初の投票日 */
+  electionDate: string
+  description: string
+  /** 投票日が複数ある選挙などの日程 */
+  schedule?: { label: string; notice: string; election: string }[]
+  /** 日程などの出典 */
+  source?: { title: string; url: string }
+  /** 選挙の仕組みを説明する記事 */
+  topicIds?: string[]
+  /** 争点と、各政党・候補者の公約（一次情報の URL 付き） */
+  issues: {
+    id: string
+    title: string
+    topicIds?: string[]
+    positions: { name: string; summary: string; sourceUrl: string }[]
+  }[]
 }
 
 export interface ArticleType {

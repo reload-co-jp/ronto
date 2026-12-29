@@ -242,7 +242,9 @@
       "expression": "thinking",
       "sourceIds": ["s5"]
     },
-    { "divider": "大学入試でやるのは順番が逆？" },
+    {
+      "divider": "大学入試でやるのは順番が逆？"
+    },
     {
       "speaker": "otter",
       "text": "でもさ、理系を選ぶ女子が少ないのって、高校で文系・理系を分ける時点で決まってない？大学入試で枠を作っても遅くない？",
@@ -262,7 +264,9 @@
       "kind": "rebuttal",
       "expression": "serious"
     },
-    { "divider": "女子大は役目を終えた？" },
+    {
+      "divider": "女子大は役目を終えた？"
+    },
     {
       "speaker": "otter",
       "text": "女子大のほうは、共学化のニュースが続いてるよね。もう役目を終えたってこと？",
@@ -289,7 +293,9 @@
       "expression": "normal",
       "sourceIds": ["s1"]
     },
-    { "divider": "何が分かれば判断できる？" },
+    {
+      "divider": "何が分かれば判断できる？"
+    },
     {
       "speaker": "otter",
       "text": "ぶっちゃけ、女子枠って効果あるの？ ないなら、やめたほうがいいんじゃない？",
@@ -302,7 +308,9 @@
       "kind": "fact",
       "expression": "thinking"
     },
-    { "divider": "深掘り：なぜ理系の女子は少ない？" },
+    {
+      "divider": "深掘り：なぜ理系の女子は少ない？"
+    },
     {
       "speaker": "otter",
       "text": "そもそも、なんで理系を選ぶ女子は少ないの？",

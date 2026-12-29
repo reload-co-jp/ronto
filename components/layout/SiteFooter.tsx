@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { css, mq, Style } from "@/components/ui/Style"
-import { categories } from "@/lib/content"
+import { categories, themePath, themes } from "@/lib/content"
 import { site } from "@/lib/site"
 import { Logo } from "./Logo"
 
@@ -55,10 +55,16 @@ const styles = css`
   }
   ${mq.tablet} {
     .SiteFooter_inner {
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
     }
   }
 `
+
+const guideLinks = [
+  ...themes.map((t) => ({ href: themePath(t.id), label: t.name })),
+  { href: "/study/debate/", label: "ディベートのテーマ一覧" },
+  { href: "/study/essay/", label: "小論文の時事テーマ" },
+]
 
 const siteLinks = [
   { href: "/about/", label: "サイトについて" },
@@ -86,6 +92,20 @@ export const SiteFooter = () => (
             <li key={c.id}>
               <Link className="SiteFooter_link" href={`/categories/${c.id}/`}>
                 {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-guides">
+        <h2 className="SiteFooter_heading" id="footer-guides">
+          まとめ・学習
+        </h2>
+        <ul className="SiteFooter_list">
+          {guideLinks.map((l) => (
+            <li key={l.href}>
+              <Link className="SiteFooter_link" href={l.href}>
+                {l.label}
               </Link>
             </li>
           ))}

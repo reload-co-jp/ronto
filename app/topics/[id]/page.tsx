@@ -18,6 +18,7 @@ import {
   ProsCons,
   Questions,
 } from "@/components/topic/Summary"
+import { ThemeLinks } from "@/components/topic/ThemeLinks"
 import { Thumbnail } from "@/components/topic/Thumbnail"
 import { TopicGrid } from "@/components/topic/TopicCard"
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs"
@@ -28,6 +29,7 @@ import {
   getArticleType,
   getCategory,
   getRelatedTopics,
+  getThemesOfTopic,
   getTopic,
   getVisibleTopics,
   readingTimeOf,
@@ -285,6 +287,7 @@ interface Part {
 const buildParts = (topic: Topic): Part[] => {
   const s = topic.summary
   const related = getRelatedTopics(topic).map(toCardData)
+  const themes = getThemesOfTopic(topic.id)
   const parts: (Part | false)[] = [
     // 基礎知識・背景・事実・複数の立場の整理（雑談の前に読めるよう前半に置く）
     ...topic.sections.map((sec) => ({
@@ -377,6 +380,11 @@ const buildParts = (topic: Topic): Part[] => {
       id: "related",
       heading: "関連記事",
       node: <TopicGrid topics={related} columns={3} />,
+    },
+    themes.length > 0 && {
+      id: "themes",
+      heading: "テーマ別にまとめて読む",
+      node: <ThemeLinks themes={themes} />,
     },
   ]
   return parts.filter((p): p is Part => Boolean(p))
